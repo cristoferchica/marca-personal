@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paletas · Dra. Luz Maciel</title>
-<meta name="description" content="Cuatro paletas para elegir los colores de la marca de la Dra. Luz Maciel">
+<meta name="description" content="Ocho paletas para elegir los colores de la marca de la Dra. Luz Maciel">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F6F5F4">
+<meta name="theme-color" content="#1F3BFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@300;800&display=swap">
 <style>
 :root{
   --fondo:#F6F5F4; --tinta:#2A2627; --gris:#6E6668; --linea:#E4DFDE; --blanco:#FFFFFF;
@@ -21,6 +21,21 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.55 var(--f-txt);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{text-wrap:balance;font-family:var(--f-tit)}
+/* alavista */
+.banner{position:relative;overflow:hidden;isolation:isolate;background:#1F3BFF;color:#fff}
+.banner::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(ellipse 34% 90% at 50% 118%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
+  repeating-conic-gradient(from -38deg at 50% 125%,rgba(255,255,255,.10) 0 .7deg,rgba(255,255,255,0) .7deg 4.2deg);
+  -webkit-mask-image:linear-gradient(to top,#000 5%,transparent 95%);mask-image:linear-gradient(to top,#000 5%,transparent 95%)}
+.banner__in{max-width:1180px;margin:0 auto;padding-block:30px 34px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.av-logo{font-family:"Unbounded","Outfit",sans-serif;letter-spacing:-.06em;line-height:1;white-space:nowrap;font-size:26px}
+.av-logo span{font-weight:300}
+.av-logo b{font-weight:800}
+.banner__lema{font:italic 400 clamp(18px,2vw,22px)/1.2 "Instrument Serif",Georgia,serif;color:#DCE3FF}
+.firma-av{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--linea)}
+.firma-av .av-logo{font-size:17px;color:#9A9DA6}
+.firma-av .av-logo b{color:#8E9BEA}
+.firma-av p{color:#9A9DA6;font-size:13px}
 .wrap{max-width:1180px;margin:0 auto;padding-block:clamp(32px,5vw,64px) 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:clamp(28px,4vw,44px)}
 
 .cab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px 56px;align-items:end}
@@ -69,6 +84,7 @@ h1,h2,h3{text-wrap:balance;font-family:var(--f-tit)}
 </style>
 </head>
 <body>
+<header class="banner"><div class="banner__in"><span class="av-logo" aria-label="alavista"><span>ala</span><b>vista</b></span><p class="banner__lema">Lo bueno merece ser visto.</p></div></header>
 <main class="wrap">
   <header class="cab">
     <div>
@@ -76,7 +92,7 @@ h1,h2,h3{text-wrap:balance;font-family:var(--f-tit)}
       <h1>Antes de mostrarte la propuesta, elegí tus colores.</h1>
     </div>
     <div>
-      <p>Preparamos cuatro paletas pensadas para vos, cada una con un carácter distinto. Debajo de los colores vas a ver cómo se vería tu perfil con cada una.</p>
+      <p>Preparamos ocho paletas pensadas para vos, cada una con un carácter distinto. Debajo de los colores vas a ver cómo se vería tu perfil con cada una.</p>
       <p>Elegí la que más te represente. Si te gustan dos, contanos abajo y las combinamos.</p>
     </div>
   </header>
@@ -92,7 +108,7 @@ h1,h2,h3{text-wrap:balance;font-family:var(--f-tit)}
     </div>
   </section>
 
-  <p class="pie">Una propuesta de alavista para la Dra. Luz Maciel</p>
+  <footer class="firma-av"><span class="av-logo" aria-label="alavista"><span>ala</span><b>vista</b></span><p>Una propuesta para la Dra. Luz Maciel</p></footer>
 </main>
 
 <script>
@@ -102,7 +118,11 @@ h1,h2,h3{text-wrap:balance;font-family:var(--f-tit)}
     {id:'A',t:'Rosa palo y malva',d:'Tierna y elegante a la vez. El rosa es suave, pero el malva le da seriedad de profesional. Es la más versátil.',o:'Sale del bordó de tu chaqueta de trabajo, aclarado hasta llegar al rosa.',c:['#FBF3F1','#EBC9C6','#9A5466','#4A2A33','#B8955A'],n:['Base','Rosa palo','Malva','Ciruela','Oro']},
     {id:'B',t:'Durazno y salvia',d:'Cálida, fresca y muy cercana. El verde salvia aporta la sensación de salud y limpieza sin volverse clínica.',o:'Rosada con tono de piel, como una sonrisa sana. La más luminosa en fotos.',c:['#FFF6F1','#F6CDB9','#D07A66','#4B342E','#93AE98'],n:['Base','Durazno','Coral suave','Cacao','Salvia']},
     {id:'C',t:'Lila y rosa',d:'La más dulce. Mantiene algo del morado de la primera página que te mostramos, pero más suave y femenino.',o:'Ideal si te gustó aquel morado y querés que se sienta continuidad.',c:['#FAF6FB','#F4C3D2','#7A5A93','#3E2B4A','#D8C8EA'],n:['Base','Rosa','Uva','Berenjena','Lila']},
-    {id:'D',t:'Cereza y nube',d:'La más audaz. Un rosa claro de base con un cereza que se nota en cualquier feed. Femenina con carácter.',o:'Sale de tu labial rojo y del vino de tu uniforme.',c:['#FFF7F7','#F7CDD4','#B83E5C','#5A1E33','#B8955A'],n:['Base','Nube rosa','Cereza','Vino','Oro']}
+    {id:'D',t:'Cereza y nube',d:'La más audaz. Un rosa claro de base con un cereza que se nota en cualquier feed. Femenina con carácter.',o:'Sale de tu labial rojo y del vino de tu uniforme.',c:['#FFF7F7','#F7CDD4','#B83E5C','#5A1E33','#B8955A'],n:['Base','Nube rosa','Cereza','Vino','Oro']},
+    {id:'E',t:'Laguna y champagne',d:'Serena y profesional. Un verde azulado que transmite limpieza y confianza, con dorado como detalle.',o:'Sale del ambo turquesa de tus fotos y del dorado de tu logo.',c:['#F3F7F6','#D3E9E4','#0E6B64','#0F2E2C','#B8955A'],n:['Porcelana','Aqua','Laguna','Tinta','Champagne']},
+    {id:'F',t:'Rosa y azul noche',d:'Clásica y elegante. El rosa le da calidez y el azul noche le suma autoridad.',o:'Para una marca tierna que también quiere verse muy seria.',c:['#FFF8F8','#F6D3DA','#D46F88','#23304A','#C9A57A'],n:['Base','Rosa','Rosa fuerte','Azul noche','Arena']},
+    {id:'G',t:'Arena y terracota',d:'Cálida y natural, con tonos de tierra. Se siente cercana y artesanal.',o:'Una opción con rosado tostado, menos dulce y más cálida.',c:['#FBF5EF','#EED6C7','#B86A54','#5E3B30','#D9B98C'],n:['Base','Arena','Terracota','Café','Trigo']},
+    {id:'H',t:'Celeste y rosa',d:'Fresca y luminosa. El celeste transmite limpieza, y el rosa la mantiene suave y femenina.',o:'Como una consulta tranquila un día de sol.',c:['#F5F9FC','#D6E6F2','#4F7FA8','#1F3247','#F2C1CB'],n:['Base','Celeste','Azul','Marino','Rosa']}
   ];
   function lum(h){var x=parseInt(h.slice(1),16),r=(x>>16&255)/255,g=(x>>8&255)/255,b=(x&255)/255;function f(v){return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}return .2126*f(r)+.7152*f(g)+.0722*f(b);}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
