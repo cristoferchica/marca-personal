@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu marca personal</title>
+<meta name="description" content="Diagnóstico de marca personal para Gonzalo Landa">
+<meta name="theme-color" content="#0f0e0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f0e0c; --card:#191714; --line:#2c2924; --text:#f2ede4; --muted:#a39b8d;
+    --accent:#d9b26f; --accent-ink:#1a1407; --sel:#2a2418;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100dvh;display:flex;flex-direction:column}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 10px}
+  .bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+  .meta{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:8px 16px 140px}
+  .screen{animation:in .35s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacing:-.01em;margin:28px 0 18px}
+  h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(23px,6vw,28px);line-height:1.2;margin:18px 0 8px}
+  .hint{color:var(--muted);font-size:14px;line-height:1.5;margin-bottom:18px}
+  p.lead{color:#d6cfc2;font-size:16px;line-height:1.6;margin-bottom:14px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:15.5px;line-height:1.35;transition:border-color .15s,background .15s}
+  .opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #5a5449;display:grid;place-items:center}
+  .opt.multi .dot{border-radius:6px}
+  .opt.on{border-color:var(--accent);background:var(--sel)}
+  .opt.on .dot{background:var(--accent);border-color:var(--accent)}
+  .opt.on .dot::after{content:"";width:8px;height:8px;border-radius:inherit;background:var(--accent-ink)}
+  .opt.off{opacity:.4}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:15px}
+  .chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+  .chip.off{opacity:.4}
+  .grid{display:flex;flex-direction:column;gap:12px}
+  .row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .row .lbl{font-size:15px;margin-bottom:10px;line-height:1.35}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .seg button{padding:9px 4px;border-radius:10px;border:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+  .scale{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .scale button{aspect-ratio:1;border-radius:14px;background:var(--card);border:1px solid var(--line);font-family:Fraunces,serif;font-size:24px}
+  .scale button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .ends{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-top:10px}
+  textarea,input[type=text]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);font:inherit;font-size:16px;padding:14px 16px;outline:none}
+  textarea{min-height:120px;resize:vertical;line-height:1.5}
+  textarea:focus,input:focus{border-color:var(--accent)}
+  .other{margin-top:10px}
+  .counter{font-size:12px;color:var(--accent);margin:-8px 0 14px;letter-spacing:.03em}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:linear-gradient(transparent,var(--bg) 30%);padding:28px 16px calc(16px + env(safe-area-inset-bottom))}
+  .nav .in{max-width:560px;margin:0 auto;display:flex;gap:10px}
+  .btn{flex:1;padding:16px;border-radius:14px;background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:16px;transition:opacity .15s}
+  .btn:disabled{opacity:.35;cursor:default}
+  .btn.ghost{flex:none;width:56px;background:var(--card);border:1px solid var(--line);color:var(--text)}
+  .skip{display:block;margin:16px auto 0;color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  .sec{color:var(--accent);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:26px}
+  .list{list-style:none;display:flex;flex-direction:column;gap:12px;margin:18px 0 8px}
+  .list li{display:flex;gap:12px;color:#d6cfc2;font-size:15px;line-height:1.5}
+  .list b{font-family:Fraunces,serif;color:var(--accent);font-weight:600;min-width:20px}
+  .done-actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .btn.wa{background:#25d366;color:#08240f}
+  .btn.sec2{background:var(--card);color:var(--text);border:1px solid var(--line)}
+  .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .sign{margin-top:34px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="top" id="top" hidden>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="meta"><span id="secName"></span><span id="count"></span></div>
+</div>
+<main id="app"></main>
+<div class="nav" id="nav" hidden>
+  <div class="in">
+    <button class="btn ghost" id="back" aria-label="Volver">&larr;</button>
+    <button class="btn" id="next">Siguiente</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const Q = [
+  // 1. HACIA DÓNDE
+  {sec:"Hacia dónde", id:"meta12", type:"multi", max:2,
+   q:"Dentro de un año, ¿qué te gustaría que haya pasado gracias a tus redes?",
+   hint:"Elegí hasta 2. Lo que más te importa, no lo que suena mejor.",
+   opts:["Que me lleguen oportunidades de negocio y alianzas","Que me inviten a hablar en eventos, iglesias o podcasts","Que más gente se acerque a Dios a través de lo que comparto","Que me conozcan afuera de Paraguay","Que marcas me busquen para trabajar juntos","Tener una comunidad que me siga por quien soy, no por lo que hago","Que mis negocios vendan más"]},
+  {sec:"Hacia dónde", id:"frase", type:"single", other:true,
+   q:"Si alguien te presenta en una frase, ¿cuál te gustaría escuchar?",
+   opts:["“Alguien que construye cosas y vive su fe sin vueltas”","“Un tipo que está en mil cosas y en todas da lo mejor”","“Alguien que viaja el mundo sirviendo a Dios”","“Un referente para los jóvenes que quieren hacer algo con su vida”","“Un amigo que te abre puertas y te conecta con gente”"]},
+  {sec:"Hacia dónde", id:"sentir", type:"multi", max:2,
+   q:"Cuando alguien termina de ver uno de tus videos, ¿qué querés que sienta?",
+   hint:"Elegí hasta 2.",
+   opts:["Ganas de ponerse a trabajar","Paz, o más cerca de Dios","Que aprendió algo útil","Que te conoce un poco más","Que se divirtió","Admiración, ganas de vivir algo así"]},
+
+  // 2. QUIÉN SOS
+  {sec:"Quién sos", id:"hoy", type:"text", optional:true,
+   q:"Con tus palabras, ¿a qué te dedicás hoy?",
+   hint:"Como se lo contarías a alguien que recién conocés. Una o dos líneas.",
+   ph:"Hoy me dedico a..."},
+  {sec:"Quién sos", id:"energia", type:"multi", max:3, otherText:"Otra cosa que te encienda",
+   q:"De todo lo que hacés, ¿qué es lo que más te enciende?",
+   hint:"Elegí hasta 3. Pensá en lo que harías aunque no te paguen.",
+   opts:["Los negocios y emprender","Mi fe y servir a otros","Viajar y conocer culturas","Liderar y armar equipos","Hablar en público o enseñar","El deporte, la salud y la disciplina","La moda, el estilo y la imagen","La familia","Conectar gente y hacer amigos nuevos","La música"]},
+  {sec:"Quién sos", id:"palabras", type:"chips", max:3,
+   q:"Tres palabras que te definen",
+   hint:"Elegí exactamente 3.",
+   opts:["Disciplinado","Alegre","Leal","Ambicioso","Sereno","Intenso","Generoso","Creativo","Directo","Espiritual","Aventurero","Elegante","Trabajador","Cercano","Líder","Curioso","Familiero","Competitivo"]},
+  {sec:"Quién sos", id:"historias", type:"multi", otherText:"Otra historia que te gustaría contar",
+   q:"¿Qué historias tuyas te animarías a contar?",
+   hint:"Marcá todas las que te sientas cómodo compartiendo. Esto es oro para los videos.",
+   opts:["Cómo empezaste en lo que hacés hoy","Un error o fracaso que te enseñó algo","Lo que aprendiste trabajando y emprendiendo","Un momento que cambió tu forma de ver las cosas","Cómo llegó la fe a tu vida","Experiencias y lugares de tus viajes","Algo que estés aprendiendo o luchando hoy","Etapas de tu vida que poca gente conoce"]},
+  {sec:"Quién sos", id:"noquiero", type:"multi",
+   q:"¿Qué es lo que NO querés que la gente piense de vos?",
+   hint:"Marcá todas las que te preocupen. Nos ayuda a saber qué evitar.",
+   opts:["Que soy superficial","Que estoy siempre vendiendo algo","Que me hago el perfecto","Que soy inaccesible o agrandado","Que soy demasiado religioso o que predico todo el tiempo","Que hablo de cosas que no viví","Que no tengo un rumbo claro"]},
+
+  // 3. A QUIÉN LE HABLÁS
+  {sec:"A quién le hablás", id:"publico", type:"multi", max:2,
+   q:"¿A quién te imaginás del otro lado de la pantalla?",
+   hint:"Elegí hasta 2.",
+   opts:["Jóvenes de 18 a 25 buscando rumbo","Emprendedores y empresarios jóvenes","Cristianos que quieren vivir su fe en el día a día","Gente de mi rubro o de mi industria","Cualquier persona que quiera mejorar su vida"]},
+  {sec:"A quién le hablás", id:"alcance", type:"single",
+   q:"¿Hasta dónde querés llegar?",
+   opts:["Paraguay primero","Paraguay y Latinoamérica por igual","Latinoamérica, Paraguay es una parte más","Hispanos y también Brasil (en portugués)"]},
+
+  // 4. DE QUÉ HABLAMOS
+  {sec:"De qué hablamos", id:"temas", type:"grid", cols:["Me encanta","Puede ser","No"],
+   q:"¿Qué temas te ves hablando?",
+   hint:"Una respuesta por fila.",
+   rows:["Negocios y cómo se mueve una empresa","Fe en lo cotidiano (trabajo, decisiones, plata)","Viajes y lo que se vive en cada lugar","Hábitos, disciplina y rutina","Estilo, imagen y cuidado personal","Liderazgo y cómo armar equipo","Tu día a día y tu trabajo","Motivación y mentalidad","Relaciones, amistad y familia"]},
+  {sec:"De qué hablamos", id:"fe", type:"single",
+   q:"Tu fe en las redes, ¿cuánto querés que se note?",
+   opts:["Es el centro, todo pasa por ahí","Está presente siempre, pero de forma natural","Aparece a veces, sin ser el tema principal","Prefiero dejarla para los espacios del ministerio"]},
+  {sec:"De qué hablamos", id:"milan", type:"single",
+   q:"¿Y tus empresas o proyectos de trabajo?",
+   opts:["Que aparezca seguido, me sirve que se conozca","Que aparezca como parte de mi vida, sin vender","Casi nada, que tenga sus propias redes","Prefiero que no aparezca"]},
+  {sec:"De qué hablamos", id:"dani", type:"single",
+   q:"Lo que vivís en el ministerio y en tus viajes, ¿se puede mostrar?",
+   opts:["Sí, sin problema","Sí, pero tengo que pedir permiso antes","Solo mi parte, sin mostrar a otras personas","Prefiero no mostrarlo"]},
+  {sec:"De qué hablamos", id:"limites", type:"multi", none:"Nada de esto me molesta",
+   q:"¿Qué no mostrarías nunca?",
+   hint:"Marcá todo lo que sea límite.",
+   opts:["Mi casa","Mi familia","Mi pareja o vida sentimental","Números, plata o precios","Mi vida en la iglesia local","Opiniones sobre política","Nada de esto me molesta"]},
+
+  // 5. CÓMO TE SENTÍS
+  {sec:"Frente a la cámara", id:"camara", type:"scale",
+   q:"¿Qué tan cómodo estás hablando a cámara?",
+   lo:"Me cuesta mucho", hi:"Re cómodo"},
+  {sec:"Frente a la cámara", id:"formatos", type:"multi",
+   q:"¿Qué formatos te imaginás haciendo?",
+   hint:"Marcá todos los que te gusten.",
+   opts:["Hablar a cámara con una idea clara","Vlogs de viajes y de mi día","Que alguien me entreviste o me haga preguntas","Que me graben haciendo cosas, sin mirar a cámara, con voz encima","Charlas o fragmentos de prédicas y conferencias","Podcast o conversaciones con invitados","Fotos y carruseles con texto"]},
+  {sec:"Frente a la cámara", id:"tono", type:"multi", max:2,
+   q:"¿Cómo te gustaría sonar?",
+   hint:"Elegí hasta 2.",
+   opts:["Cercano, como un amigo que te habla","Inspirador, de los que te mueven","Directo, sin vueltas","Divertido, con humor","Reflexivo y tranquilo","Elegante y aspiracional"]},
+  {sec:"Frente a la cámara", id:"tiempo", type:"single",
+   q:"Siendo realista, ¿cuánto tiempo por semana le podés dar a grabar?",
+   opts:["Menos de 1 hora","1 a 2 horas","2 a 4 horas","Más de 4 horas"]},
+  {sec:"Frente a la cámara", id:"quien", type:"single",
+   q:"Cuando estás de viaje, ¿quién te puede grabar?",
+   opts:["Yo solo, con el celu","Alguien del equipo con el que viajo","Puedo llevar a alguien para eso","Por ahora nadie"]},
+
+  // 6. HOY
+  {sec:"Dónde estás hoy", id:"redes", type:"multi",
+   q:"¿Qué redes usás o querés usar?",
+   opts:["Instagram","TikTok","YouTube","LinkedIn","Facebook"]},
+  {sec:"Dónde estás hoy", id:"frecuencia", type:"single",
+   q:"¿Cuántas publicaciones por semana te parecen sostenibles?",
+   hint:"Sostenible le gana a intenso. Mejor 2 por semana durante un año que 7 durante un mes.",
+   opts:["1 o 2","3","4 o 5","Todos los días"]},
+  {sec:"Dónde estás hoy", id:"refes", type:"text", optional:true,
+   q:"¿A quién seguís y te gusta cómo maneja sus redes?",
+   hint:"Pueden ser de cualquier rubro. Un par de nombres o @ alcanza.",
+   ph:"Ej: @alguien, @otro"},
+  {sec:"Dónde estás hoy", id:"extra", type:"text", optional:true,
+   q:"¿Algo más que quieras que sepa?",
+   hint:"Una idea, un miedo, algo que siempre quisiste hacer en redes. Lo que salga.",
+   ph:"Escribí lo que quieras"}
+];
+
+const KEY = "diag-gonzalo-v2";
+let st = {i:-1, a:{}};
+try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.a) st = s; }catch(e){}
+const save = ()=>{ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} };
+
+const $ = s=>document.querySelector(s);
+const app=$("#app"), nav=$("#nav"), topEl=$("#top"), next=$("#next"), back=$("#back");
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function valid(q){
+  const v = st.a[q.id];
+  if(q.optional) return true;
+  if(q.type==="single") return !!v && (v!=="__other" || (st.a[q.id+"_otro"]||"").trim().length>1);
+  if(q.type==="multi") return Array.isArray(v) && v.length>0;
+  if(q.type==="chips") return Array.isArray(v) && v.length===q.max;
+  if(q.type==="grid") return v && q.rows.every((_,k)=>v[k]!=null);
+  if(q.type==="scale") return !!v;
+  return true;
+}
+
+function render(){
+  window.scrollTo(0,0);
+  if(st.i<0) return intro();
+  if(st.i>=Q.length) return done();
+  const q=Q[st.i]; topEl.hidden=false; nav.hidden=false;
+  $("#prog").style.width = ((st.i)/Q.length*100)+"%";
+  $("#secName").textContent=q.sec; $("#count").textContent=(st.i+1)+" de "+Q.length;
+  let h = `<div class="screen"><h2>${esc(q.q)}</h2>${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}`;
+  const v = st.a[q.id];
+  if(q.type==="single"){
+    h+=`<div class="opts">`+q.opts.map((o,k)=>`<button class="opt ${v===o?"on":""}" data-v="${esc(o)}"><span class="dot"></span>${esc(o)}</button>`).join("");
+    if(q.other) h+=`<button class="opt ${v==="__other"?"on":""}" data-v="__other"><span class="dot"></span>Otra, la escribo yo</button>`;
+    h+=`</div>`;
+    if(q.other && v==="__other") h+=`<input class="other" type="text" id="otro" placeholder="Tu frase" value="${esc(st.a[q.id+"_otro"]||"")}">`;
+  }
+  if(q.type==="multi"){
+    const arr=v||[]; const full=q.max && arr.length>=q.max;
+    if(q.max) h+=`<p class="counter">${arr.length} de ${q.max}</p>`;
+    h+=`<div class="opts">`+q.opts.map(o=>{const on=arr.includes(o);return `<button class="opt multi ${on?"on":""} ${full&&!on?"off":""}" data-v="${esc(o)}"><span class="dot"></span>${esc(o)}</button>`}).join("")+`</div>`;
+    if(q.otherText) h+=`<input class="other" type="text" id="otro" placeholder="${esc(q.otherText)} (opcional)" value="${esc(st.a[q.id+"_otro"]||"")}">`;
+  }
+  if(q.type==="chips"){
+    const arr=v||[]; const full=arr.length>=q.max;
+    h+=`<p class="counter">${arr.length} de ${q.max}</p><div class="chips">`+q.opts.map(o=>{const on=arr.includes(o);return `<button class="chip ${on?"on":""} ${full&&!on?"off":""}" data-v="${esc(o)}">${esc(o)}</button>`}).join("")+`</div>`;
+  }
+  if(q.type==="grid"){
+    const m=v||{};
+    h+=`<div class="grid">`+q.rows.map((r,k)=>`<div class="row"><div class="lbl">${esc(r)}</div><div class="seg">`+q.cols.map((c,j)=>`<button class="${m[k]===j?"on":""}" data-r="${k}" data-c="${j}">${esc(c)}</button>`).join("")+`</div></div>`).join("")+`</div>`;
+  }
+  if(q.type==="scale"){
+    h+=`<div class="scale">`+[1,2,3,4,5].map(n=>`<button class="${v===n?"on":""}" data-n="${n}">${n}</button>`).join("")+`</div><div class="ends"><span>${esc(q.lo)}</span><span>${esc(q.hi)}</span></div>`;
+  }
+  if(q.type==="text"){
+    h+=`<textarea id="txt" placeholder="${esc(q.ph||"")}">${esc(v||"")}</textarea>`;
+  }
+  h+=`</div>`;
+  app.innerHTML=h;
+  next.textContent = st.i===Q.length-1 ? "Terminar" : (q.optional && !(v||"").trim() ? "Saltar" : "Siguiente");
+  next.disabled=!valid(q);
+  back.style.visibility="visible";
+  bind(q);
+}
+
+function bind(q){
+  app.querySelectorAll(".opt,.chip").forEach(b=>b.onclick=()=>{
+    const val=b.dataset.v;
+    if(q.type==="single"){ st.a[q.id]=val; save(); render(); if(val!=="__other") setTimeout(go,260); else $("#otro")?.focus(); return; }
+    let arr=st.a[q.id]||[];
+    if(arr.includes(val)) arr=arr.filter(x=>x!==val);
+    else{
+      if(q.max && arr.length>=q.max) return;
+      if(q.none){ if(val===q.none) arr=[]; else arr=arr.filter(x=>x!==q.none); }
+      arr=[...arr,val];
+    }
+    st.a[q.id]=arr; save(); render();
+  });
+  app.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+    const m=st.a[q.id]||{}; m[b.dataset.r]=+b.dataset.c; st.a[q.id]=m; save(); render();
+  });
+  app.querySelectorAll(".scale button").forEach(b=>b.onclick=()=>{ st.a[q.id]=+b.dataset.n; save(); render(); setTimeout(go,260); });
+  const t=$("#txt"); if(t) t.oninput=()=>{ st.a[q.id]=t.value; save(); next.textContent = st.i===Q.length-1 ? "Terminar" : (t.value.trim()?"Siguiente":"Saltar"); };
+  const o=$("#otro"); if(o) o.oninput=()=>{ st.a[q.id+"_otro"]=o.value; save(); next.disabled=!valid(q); };
+}
+
+function go(){ if(st.i>=0 && st.i<Q.length && !valid(Q[st.i])) return; st.i++; save(); render(); }
+next.onclick=go;
+back.onclick=()=>{ st.i=Math.max(-1,st.i-1); save(); render(); };
+
+function intro(){
+  topEl.hidden=true; nav.hidden=true;
+  const started = Object.keys(st.a).length>0;
+  app.innerHTML=`<div class="screen">
+    <p class="sec">Marca personal</p>
+    <h1>Gonza, empecemos por vos.</h1>
+    <p class="lead">Son ${Q.length} preguntas, casi todas para tocar. Unos 8 minutos.</p>
+    <p class="hint">Si cerrás la página, lo que respondiste queda guardado. Al final me lo mandás por WhatsApp.</p>
+    <div class="done-actions"><button class="btn" id="start">${started?"Seguir donde quedé":"Empezar"}</button>
+    ${started?`<button class="skip" id="reset">Empezar de cero</button>`:""}</div>
+    <p class="sign">Cristofer Chica</p>
+  </div>`;
+  $("#start").onclick=()=>{ if(st.i<0) st.i = started ? firstPending() : 0; save(); render(); };
+  const r=$("#reset"); if(r) r.onclick=()=>{ st={i:0,a:{}}; save(); render(); };
+}
+function firstPending(){ const k=Q.findIndex(q=>!valid(q)); return k<0?Q.length:k; }
+
+function summary(){
+  const L=["DIAGNÓSTICO DE MARCA PERSONAL","Gonzalo Landa",""];
+  Q.forEach((q,n)=>{
+    const v=st.a[q.id]; let out="";
+    if(q.type==="single") out = v==="__other" ? (st.a[q.id+"_otro"]||"") : (v||"");
+    else if(q.type==="multi"||q.type==="chips"){ out=(v||[]).map(x=>"- "+x).join("\n"); const ot=(st.a[q.id+"_otro"]||"").trim(); if(ot) out+=(out?"\n":"")+"- Otro: "+ot; }
+    else if(q.type==="grid"){ const m=v||{}; out=q.cols.map((c,j)=>{const rs=q.rows.filter((_,k)=>m[k]===j); return rs.length?c.toUpperCase()+"\n"+rs.map(r=>"- "+r).join("\n"):""}).filter(Boolean).join("\n"); }
+    else if(q.type==="scale") out = v ? v+" de 5" : "";
+    else out=(v||"").trim();
+    L.push(`*${n+1}. ${q.q}*`); L.push(out||"(sin respuesta)"); L.push("");
+  });
+  return L.join("\n");
+}
+
+function done(){
+  topEl.hidden=false; nav.hidden=true;
+  $("#prog").style.width="100%"; $("#secName").textContent="Listo"; $("#count").textContent="";
+  app.innerHTML=`<div class="screen">
+    <h1>Gracias, Gonza.</h1>
+    <p class="lead">Ahora mandame tus respuestas. Tocá el botón verde, elegí mi chat y enviá.</p>
+    <p class="lead">Con esto preparo una propuesta de hacia dónde llevar tu marca y la charlamos juntos antes de grabar nada.</p>
+    <div class="done-actions">
+      <button class="btn wa" id="wa">Enviar por WhatsApp</button>
+      <button class="btn sec2" id="copy">Copiar respuestas</button>
+      <button class="skip" id="edit">Volver a revisar</button>
+    </div>
+  </div>`;
+  $("#wa").onclick=()=>{ location.href="https://wa.me/?text="+encodeURIComponent(summary()); };
+  $("#copy").onclick=async()=>{
+    try{ await navigator.clipboard.writeText(summary()); toast("Copiado. Pegalo en mi chat."); }
+    catch(e){ const ta=document.createElement("textarea"); ta.value=summary(); document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Copiado. Pegalo en mi chat."); }
+  };
+  $("#edit").onclick=()=>{ st.i=0; save(); render(); };
+}
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+
+render();
+</script>
+</body>
+</html>
