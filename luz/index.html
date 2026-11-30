@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paletas · Dra. Luz Maciel</title>
+<meta name="description" content="Cuatro paletas para elegir los colores de la marca de la Dra. Luz Maciel">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F5F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --fondo:#F6F5F4; --tinta:#2A2627; --gris:#6E6668; --linea:#E4DFDE; --blanco:#FFFFFF;
+  --f-tit:"Outfit",system-ui,sans-serif; --f-txt:"Figtree",system-ui,sans-serif;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 16px/1.55 var(--f-txt);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;font-family:var(--f-tit)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:clamp(32px,5vw,64px) 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:clamp(28px,4vw,44px)}
+
+.cab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px 56px;align-items:end}
+.cab .dato{font:600 12px/1 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.cab h1{font-weight:600;font-size:clamp(32px,4.4vw,56px);line-height:1.05;letter-spacing:-.03em;margin-top:12px}
+.cab p{color:var(--gris);max-width:54ch}
+.cab p + p{margin-top:10px}
+@media (max-width:820px){.cab{grid-template-columns:1fr}}
+
+.grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.grilla{grid-template-columns:1fr}}
+.paleta{background:var(--blanco);border:1px solid var(--linea);border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr auto;transition:box-shadow .25s,border-color .25s}
+.paleta[data-elegida="true"]{border-color:var(--p3);box-shadow:0 0 0 2px var(--p3),0 24px 48px -30px rgba(42,38,39,.5)}
+.colores{display:flex;height:72px}
+.colores span{flex:1;display:flex;align-items:flex-end;padding:8px;font:600 10.5px/1.2 var(--f-txt);letter-spacing:.03em}
+.colores span:first-child{flex:1.4;box-shadow:inset -1px 0 0 rgba(0,0,0,.04)}
+.prueba{background:var(--p1);padding:18px;display:grid;gap:14px}
+.tarjeta{display:flex;align-items:center;gap:12px}
+.tarjeta img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 20%;flex:0 0 auto;box-shadow:0 0 0 2px var(--p2)}
+.tarjeta b{display:block;font:600 16px/1.1 var(--f-tit);color:var(--p4)}
+.tarjeta small{display:block;font:500 12px/1.3 var(--f-txt);color:var(--p4);opacity:.72}
+.tarjeta .boton{margin-left:auto;font:600 12px/1 var(--f-txt);padding:9px 13px;border-radius:999px;background:var(--p3);color:var(--sobre);white-space:nowrap}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.mini i{aspect-ratio:16/10;border-radius:8px;display:block}
+.info{padding:18px 20px 6px;display:grid;gap:8px;align-content:start}
+.info .n{font:700 12px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase;color:var(--p3)}
+.info h2{font-size:clamp(22px,2.2vw,27px);font-weight:600;letter-spacing:-.02em;line-height:1.12}
+.info p{color:var(--gris);font-size:15px}
+.info .origen{color:var(--tinta);font-size:14px}
+.info .hex{font:500 12px/1.4 var(--f-txt);color:#8E8587;letter-spacing:.02em}
+.pie-card{padding:12px 20px 20px}
+.elegir{width:100%;min-height:46px;border-radius:999px;border:1px solid var(--linea);background:transparent;color:var(--tinta);font:600 15px/1 var(--f-txt);cursor:pointer}
+.elegir:hover{border-color:var(--p3)}
+.paleta[data-elegida="true"] .elegir{background:var(--p3);border-color:var(--p3);color:var(--sobre)}
+.elegir:focus-visible,.copiar:focus-visible{outline:2px solid var(--tinta);outline-offset:3px}
+
+.nota{background:var(--blanco);border:1px solid var(--linea);border-radius:20px;padding:22px;display:grid;gap:12px}
+.nota label{font:600 16px/1.3 var(--f-tit)}
+.nota textarea{width:100%;min-height:90px;resize:vertical;border:1px solid var(--linea);border-radius:12px;background:var(--fondo);padding:12px 14px;font:400 16px/1.45 var(--f-txt);color:var(--tinta)}
+.nota textarea:focus{outline:2px solid var(--tinta);outline-offset:1px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.copiar{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--tinta);color:#fff;font:600 15px/1 var(--f-txt);cursor:pointer}
+.estado{font-size:14px;color:var(--gris)}
+.pie{color:var(--gris);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="cab">
+    <div>
+      <p class="dato">Dra. Luz Maciel · Odontología</p>
+      <h1>Antes de mostrarte la propuesta, elegí tus colores.</h1>
+    </div>
+    <div>
+      <p>Preparamos cuatro paletas pensadas para vos, cada una con un carácter distinto. Debajo de los colores vas a ver cómo se vería tu perfil con cada una.</p>
+      <p>Elegí la que más te represente. Si te gustan dos, contanos abajo y las combinamos.</p>
+    </div>
+  </header>
+
+  <section class="grilla" id="grilla" aria-label="Paletas para elegir"></section>
+
+  <section class="nota">
+    <label for="comentario">¿Algo que quieras cambiar o combinar?</label>
+    <textarea id="comentario" placeholder="Por ejemplo: me gusta la A, pero con el verde de la B."></textarea>
+    <div class="acciones">
+      <button class="copiar" type="button" id="copiar">Copiar mi elección</button>
+      <p class="estado" id="estado" aria-live="polite">Elegí una paleta y copiá tu elección para mandársela a Cris por WhatsApp.</p>
+    </div>
+  </section>
+
+  <p class="pie">Una propuesta de alavista para la Dra. Luz Maciel</p>
+</main>
+
+<script>
+(function(){
+  // [base, suave, acento, profundo, detalle] y nombres de cada color
+  var P=[
+    {id:'A',t:'Rosa palo y malva',d:'Tierna y elegante a la vez. El rosa es suave, pero el malva le da seriedad de profesional. Es la más versátil.',o:'Sale del bordó de tu chaqueta de trabajo, aclarado hasta llegar al rosa.',c:['#FBF3F1','#EBC9C6','#9A5466','#4A2A33','#B8955A'],n:['Base','Rosa palo','Malva','Ciruela','Oro']},
+    {id:'B',t:'Durazno y salvia',d:'Cálida, fresca y muy cercana. El verde salvia aporta la sensación de salud y limpieza sin volverse clínica.',o:'Rosada con tono de piel, como una sonrisa sana. La más luminosa en fotos.',c:['#FFF6F1','#F6CDB9','#D07A66','#4B342E','#93AE98'],n:['Base','Durazno','Coral suave','Cacao','Salvia']},
+    {id:'C',t:'Lila y rosa',d:'La más dulce. Mantiene algo del morado de la primera página que te mostramos, pero más suave y femenino.',o:'Ideal si te gustó aquel morado y querés que se sienta continuidad.',c:['#FAF6FB','#F4C3D2','#7A5A93','#3E2B4A','#D8C8EA'],n:['Base','Rosa','Uva','Berenjena','Lila']},
+    {id:'D',t:'Cereza y nube',d:'La más audaz. Un rosa claro de base con un cereza que se nota en cualquier feed. Femenina con carácter.',o:'Sale de tu labial rojo y del vino de tu uniforme.',c:['#FFF7F7','#F7CDD4','#B83E5C','#5A1E33','#B8955A'],n:['Base','Nube rosa','Cereza','Vino','Oro']}
+  ];
+  function lum(h){var x=parseInt(h.slice(1),16),r=(x>>16&255)/255,g=(x>>8&255)/255,b=(x&255)/255;function f(v){return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);}return .2126*f(r)+.7152*f(g)+.0722*f(b);}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  var grilla=document.getElementById('grilla'), cards=[];
+  P.forEach(function(p){
+    var c=p.c, a=el('article','paleta');
+    a.style.cssText='--p1:'+c[0]+';--p2:'+c[1]+';--p3:'+c[2]+';--p4:'+c[3]+';--sobre:'+(lum(c[2])>.36?c[3]:'#FFFFFF');
+    var col=el('div','colores'); col.setAttribute('aria-hidden','true');
+    c.forEach(function(h,i){var s=el('span',null,p.n[i]);s.style.background=h;s.style.color=lum(h)>.45?c[3]:'#FFFFFF';col.appendChild(s);});
+    a.appendChild(col);
+    var pr=el('div','prueba'); pr.setAttribute('aria-hidden','true');
+    var tj=el('div','tarjeta'); var im=el('img'); im.src='img/dra-luz-consultorio.jpg'; im.alt='';
+    var tx=el('div'); tx.appendChild(el('b',null,'Dra. Luz Maciel')); tx.appendChild(el('small',null,'Odontología'));
+    tj.appendChild(im); tj.appendChild(tx); tj.appendChild(el('span','boton','Agendar turno')); pr.appendChild(tj);
+    var mi=el('div','mini'); [c[2],c[1],c[3]].forEach(function(h){var x=el('i');x.style.background=h;mi.appendChild(x);}); pr.appendChild(mi);
+    a.appendChild(pr);
+    var inf=el('div','info'); inf.appendChild(el('span','n','Paleta '+p.id)); inf.appendChild(el('h2',null,p.t)); inf.appendChild(el('p',null,p.d)); inf.appendChild(el('p','origen',p.o)); inf.appendChild(el('span','hex',c.join(' · '))); a.appendChild(inf);
+    var pie=el('div','pie-card'); var bt=el('button','elegir','Me quedo con esta'); bt.type='button'; bt.id='elegir-'+p.id; pie.appendChild(bt); a.appendChild(pie);
+    grilla.appendChild(a); cards.push({a:a,b:bt,p:p});
+  });
+
+  var ta=document.getElementById('comentario'), est=document.getElementById('estado'), eleccion=null;
+  function local(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function marcar(id){eleccion=id;cards.forEach(function(c){var on=c.p.id===id;c.a.dataset.elegida=on?'true':'false';c.b.textContent=on?'Elegida':'Me quedo con esta';});}
+  function texto(){var p=null;cards.forEach(function(c){if(c.p.id===eleccion)p=c.p;});var t=p?'Elegí la paleta '+p.id+', '+p.t+'.':'Todavía no elegí paleta.';if(ta.value.trim())t+=' '+ta.value.trim();return t;}
+  var l=local('luz-paleta'); if(l) marcar(l);
+  var lc=local('luz-comentario'); if(lc) ta.value=lc;
+  cards.forEach(function(c){c.b.addEventListener('click',function(){marcar(c.p.id);local('luz-paleta',c.p.id);est.textContent='Elegiste la paleta '+c.p.id+'. Ahora copiá tu elección y mandásela a Cris.';});});
+  ta.addEventListener('input',function(){local('luz-comentario',ta.value);});
+  document.getElementById('copiar').addEventListener('click',function(){
+    var t=texto();
+    function listo(){est.textContent='Copiado. Pegalo en WhatsApp y mandáselo a Cris.';}
+    function manual(){est.textContent=t;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(listo,manual);}else{manual();}
+  });
+})();
+</script>
+</body>
+</html>
