@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Autochequeo de sonrisa · Dra. Luz Maciel</title>
+<meta name="description" content="Ocho preguntas de sí o no para saber cómo está tu sonrisa, con consejos para tu caso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&family=Allura&family=Cormorant+Garamond:wght@500&display=swap">
+<style>
+:root{--base:#FBF3F1;--rosa:#EBC9C6;--rosa-2:#F6E4E1;--malva:#9A5466;--malva-osc:#7A3E50;--ciruela:#4A2A33;--oro:#B8955A;--oro-txt:#82643A;--gris:#6E5258;--linea:#EAD8D5;--blanco:#fff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--base);color:var(--ciruela);font:400 17px/1.5 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 48px}
+.logo{display:grid;justify-items:center;gap:4px;color:var(--oro);margin:4px auto 22px;width:max-content}
+.logo svg{width:64px;height:64px;margin-bottom:-10px;overflow:visible}
+.logo svg path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.logo .n{font:400 40px/1 "Allura",cursive}
+.logo .e{font:500 12px/1 "Cormorant Garamond",serif;letter-spacing:.38em;margin-right:-.38em;text-transform:uppercase}
+.logo .r{display:flex;align-items:center;gap:6px;width:80%;margin-top:4px}
+.logo .r::before,.logo .r::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
+.logo .r i{width:6px;height:9px;background:currentColor;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.intro{text-align:center;display:grid;gap:10px;margin-bottom:22px}
+h1{font:600 clamp(28px,7vw,38px)/1.08 "Outfit",sans-serif;letter-spacing:-.03em;margin:0}
+h1 em{font-style:normal;color:var(--malva)}
+.intro p{margin:0;color:var(--gris)}
+.barra{height:6px;border-radius:9px;background:var(--rosa-2);overflow:hidden;margin:0 0 18px}
+.barra i{display:block;height:100%;width:0;background:var(--malva);border-radius:9px;transition:width .35s ease}
+.preg{background:var(--blanco);border:1px solid var(--linea);border-radius:18px;padding:18px;display:grid;gap:14px;margin-bottom:12px}
+.preg__n{font:600 12px/1 "Figtree";letter-spacing:.14em;text-transform:uppercase;color:var(--oro-txt)}
+.preg h2{font:600 19px/1.3 "Outfit",sans-serif;margin:0;letter-spacing:-.01em}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op button{font:600 16px/1 "Figtree";padding:14px;border-radius:999px;border:1.5px solid var(--linea);background:var(--base);color:var(--ciruela);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.op button:hover{border-color:var(--malva)}
+.op button[aria-pressed="true"]{background:var(--malva);border-color:var(--malva);color:#fff}
+.op button:focus-visible,.cta:focus-visible,.otra:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.res{display:none;background:var(--ciruela);color:#fff;border-radius:22px;padding:24px 20px;gap:16px;margin-top:20px}
+.res.on{display:grid}
+.res__e{font:600 12px/1 "Figtree";letter-spacing:.14em;text-transform:uppercase;color:#EAD3A8}
+.res h2{font:600 26px/1.12 "Outfit";letter-spacing:-.02em;margin:0}
+.res p{margin:0;color:#F3DCE0}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tips li{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.45}
+.tips b{display:block;color:#fff;font-weight:600;margin-bottom:2px}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--rosa);color:var(--ciruela);text-decoration:none;font:600 17px/1 "Figtree";padding:16px;border-radius:999px}
+.cta svg{width:20px;height:20px}
+.otra{background:none;border:0;color:#EAD3A8;font:500 15px/1 "Figtree";text-decoration:underline;cursor:pointer;justify-self:center;padding:6px}
+.nota{font-size:13px;color:var(--gris);text-align:center;margin-top:22px;line-height:1.5}
+.falta{display:none;text-align:center;color:var(--malva-osc);font-weight:500;margin-top:6px}
+.falta.on{display:block}
+fieldset.preg{margin:0 0 12px;min-width:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="logo" aria-label="Dra. Luz Maciel, Odontología">
+    <svg viewBox="30 40 790 790" aria-hidden="true">
+      <path stroke-width="14" d="M378 182C345 122 285 66 205 68C118 72 52 145 57 228C62 312 100 392 160 478C210 550 262 615 312 712"/>
+      <path stroke-width="7" d="M362 160C328 118 272 96 214 100C148 106 108 160 104 222C100 300 128 390 186 486C228 556 262 600 292 650"/>
+      <path stroke-width="11" d="M272 222C318 242 370 238 412 222C482 196 562 140 652 118"/>
+      <path stroke-width="24" d="M698 132C762 168 788 252 766 344C740 452 642 560 562 660C530 702 508 756 498 800"/>
+      <path stroke-width="17" d="M318 734C320 640 352 540 402 526C448 516 476 604 490 704C494 744 496 782 498 800"/>
+    </svg>
+    <span class="n">Dra. Luz Maciel</span><span class="e">Odontología</span><span class="r"><i></i></span>
+  </div>
+
+  <div class="intro">
+    <h1>¿Cómo está <em>tu sonrisa?</em></h1>
+    <p>Ocho preguntas de sí o no. Te lleva dos minutos y al final te dejo consejos para tu caso.</p>
+  </div>
+
+  <div class="barra" aria-hidden="true"><i id="prog"></i></div>
+  <form id="f" onsubmit="return false"></form>
+  <p class="falta" id="falta" role="status"></p>
+
+  <section class="res" id="res" aria-live="polite">
+    <p class="res__e">Tu resultado</p>
+    <h2 id="r-t"></h2>
+    <p id="r-p"></p>
+    <ul class="tips" id="r-tips"></ul>
+    <a class="cta" id="r-wa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+      Escribirle a la Dra. por WhatsApp
+    </a>
+    <button class="otra" type="button" id="otra">Volver a hacerlo</button>
+  </section>
+
+  <p class="nota">Este autochequeo es orientativo y no reemplaza una consulta.<br>Dra. Luz Maciel · Odontología y rehabilitación oral · Consultorio en Barrio Herrera, Asunción · Atención con turno previo.</p>
+</main>
+
+<script>
+var WA = '595984767589';
+var P = [
+  {q:'¿Te sangran las encías cuando te cepillás o usás hilo dental?', c:'Me sangran las encías', n:2,
+   t:'Encías que sangran', d:'No es normal, aunque sea poquito. Suele ser la primera señal de encías inflamadas, y si se ve a tiempo se trata fácil.'},
+  {q:'¿Sentís una puntada con algo frío, caliente o dulce?', c:'Tengo sensibilidad', n:2,
+   t:'Sensibilidad', d:'Puede ser esmalte gastado, una encía que se retiró o una caries chiquita. Conviene que lo revise alguien antes de que avance.'},
+  {q:'¿Te falta alguna muela o diente que no reemplazaste?', c:'Me falta una pieza', n:3,
+   t:'Una pieza que falta', d:'Los dientes de al lado se van inclinando hacia el hueco y la mordida cambia con los años. Hay opciones fijas y removibles según tu caso.'},
+  {q:'¿Tenés arreglos, coronas o prótesis que se mueven, te molestan o ya tienen muchos años?', c:'Tengo arreglos o prótesis para revisar', n:3,
+   t:'Arreglos o prótesis', d:'Con el tiempo se desgastan o se despegan, y por debajo puede aparecer una caries que no se ve. Es justo lo que revisa la rehabilitación oral.'},
+  {q:'¿Te despertás con la mandíbula cansada o te dijeron que rechinás los dientes de noche?', c:'Aprieto o rechino los dientes', n:2,
+   t:'Apretar de noche', d:'Gasta los dientes y carga la articulación. Una placa de descanso hecha a medida ayuda mucho.'},
+  {q:'¿Tomás tereré, mate, café o vino casi todos los días?', c:'Tomo tereré, café o vino seguido', n:1,
+   t:'Tereré, café o vino', d:'No hace falta dejarlos. Enjuagate con agua después y hacete una limpieza con pulido cada seis meses.'},
+  {q:'¿Pasó más de un año desde tu última limpieza o control?', c:'Hace más de un año que no voy a control', n:1,
+   t:'Control pendiente', d:'Lo ideal es un control cada seis meses. Ahí los problemas se ven cuando todavía son chicos y más baratos de resolver.'},
+  {q:'¿Te tapás la boca o evitás sonreír en las fotos?', c:'Evito sonreír en las fotos', n:1,
+   t:'Sonreír sin pensarlo', d:'Es más común de lo que parece y casi siempre tiene solución: una limpieza, un blanqueamiento, carillas o reponer una pieza.'}
+];
+var R = {};
+var f = document.getElementById('f');
+P.forEach(function(p, i){
+  var d = document.createElement('fieldset');
+  d.className = 'preg'; d.style.border = '1px solid var(--linea)';
+  d.innerHTML = '<span class="preg__n">Pregunta ' + (i+1) + ' de ' + P.length + '</span><h2 id="q' + i + '">' + p.q + '</h2>' +
+    '<div class="op" role="group" aria-labelledby="q' + i + '"><button type="button" data-i="' + i + '" data-v="1" aria-pressed="false">Sí</button><button type="button" data-i="' + i + '" data-v="0" aria-pressed="false">No</button></div>';
+  f.appendChild(d);
+});
+f.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-i]'); if(!b) return;
+  var i = +b.dataset.i; R[i] = b.dataset.v === '1';
+  b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  var n = Object.keys(R).length;
+  document.getElementById('prog').style.width = (n / P.length * 100) + '%';
+  if(n === P.length) mostrar();
+  else {
+    var sig = f.children[i+1];
+    if(sig && R[i+1] === undefined && window.innerWidth < 700){ sig.scrollIntoView({behavior:'smooth', block:'center'}); }
+  }
+});
+function mostrar(){
+  var si = P.filter(function(p, i){ return R[i]; });
+  var pts = si.reduce(function(a, p){ return a + p.n; }, 0);
+  var esp = si.some(function(p){ return p.n === 3; });
+  var t, txt;
+  if(si.length === 0){ t = 'Tu sonrisa está en buen camino.'; txt = 'No marcaste ninguna señal de alerta. Seguí con tus controles cada seis meses y vas a seguir así.'; }
+  else if(esp || pts >= 5){ t = 'Vale la pena revisarlo en consulta.'; txt = 'Marcaste cosas que conviene ver de cerca, antes de que se compliquen. Acá va lo que significa cada una.'; }
+  else { t = 'Algunas cosas para cuidar.'; txt = 'Nada urgente, pero hay hábitos que pueden hacer una gran diferencia. Acá van.'; }
+  document.getElementById('r-t').textContent = t;
+  document.getElementById('r-p').textContent = txt;
+  var ul = document.getElementById('r-tips'); ul.innerHTML = '';
+  si.forEach(function(p){ var li = document.createElement('li'); li.innerHTML = '<b></b>'; li.firstChild.textContent = p.t; li.appendChild(document.createTextNode(p.d)); ul.appendChild(li); });
+  var msg = 'Hola, Dra. Luz. Hice el autochequeo de sonrisa y me salió: "' + t + '"' +
+    (si.length ? ' Marqué: ' + si.map(function(p){ return p.c.toLowerCase(); }).join(', ') + '.' : '') +
+    ' Quisiera consultar por un turno.';
+  document.getElementById('r-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+  var res = document.getElementById('res'); res.classList.add('on');
+  res.scrollIntoView({behavior:'smooth', block:'start'});
+}
+document.getElementById('otra').addEventListener('click', function(){
+  R = {}; f.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+  document.getElementById('prog').style.width = '0';
+  document.getElementById('res').classList.remove('on');
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+</script>
+</body>
+</html>

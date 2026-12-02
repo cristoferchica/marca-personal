@@ -9,7 +9,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Unbounded:wght@300;800&family=Outfit:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&family=Allura&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Unbounded:wght@300;800&family=Outfit:wght@300;400;500;600;700&family=Figtree:wght@400;500;600&family=Allura&family=Cormorant+Garamond:wght@500&display=swap">
 <style>
 /* Mesa de proyección oscura con láminas 16:9. Primero alavista (papel, azul, haz de luz); desde la transición, la marca de la Dra. Luz Maciel: rosa palo, malva y el oro del logo, con el rombo del logo como firma. Un solo look por marca. */
 :root{
@@ -160,10 +160,10 @@ svg.ic{display:inline-block;vertical-align:middle}
 
 /* Logo de Luz */
 .logo-lz{display:inline-grid;justify-items:center;gap:.28em;line-height:1;color:var(--champagne)}
-.logo-lz svg{width:1.3em;height:1.3em}
-.logo-lz svg *{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.logo-lz svg{width:1.55em;height:1.55em;margin-bottom:-.22em;overflow:visible}
+.logo-lz svg *{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .logo-lz .nombre{font:400 1.35em/1 var(--f-l-firma);white-space:nowrap}
-.logo-lz .esp{font:500 .3em/1 var(--f-l-txt);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase}
+.logo-lz .esp{font:500 .34em/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.38em;margin-right:-.38em;text-transform:uppercase}
 .logo-lz .regla{display:flex;align-items:center;gap:.4em;width:100%;font-size:.3em}
 .logo-lz .regla::before,.logo-lz .regla::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
 .logo-lz--claro{color:var(--champ-claro)}
@@ -206,7 +206,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 .piezas div{display:grid;grid-template-columns:max(34px,3.6cqw) minmax(0,1fr);gap:1.2cqw;align-items:center;border-top:1px solid var(--linea-l);padding-top:1cqw}
 .piezas .ico{width:max(34px,3.6cqw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--aqua);color:var(--laguna);font-size:max(14px,1.5cqw)}
 .piezas .ico svg{width:60%;height:60%}
-.piezas .ico svg *{fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.piezas .ico svg *{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 
 /* Paleta y tipografía */
 .paleta{display:grid;grid-template-columns:2.2fr 1.4fr 1.4fr 1fr 1fr;gap:.8cqw;margin-top:2cqw;height:15cqw}
@@ -394,12 +394,91 @@ svg.ic{display:inline-block;vertical-align:middle}
 .salir{display:none}
 .presentando .salir{display:block;position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:80}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Logo en uso */
+.logo-usos{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;width:100%}
+.uso{position:relative;border-radius:1.2cqw;display:grid;place-items:center;padding:2.2cqw 1.4cqw 3.2cqw;min-height:12cqw}
+.uso--principal{grid-column:1/-1;background:var(--blanco);border:1px solid var(--linea-l);padding:3cqw 2cqw 3.8cqw}
+.uso--malva{background:var(--laguna)}
+.uso--perfil{background:var(--aqua-2)}
+.uso small{position:absolute;left:1.2cqw;bottom:1cqw;font:600 var(--fs-k)/1 var(--f-l-txt);letter-spacing:.12em;text-transform:uppercase;color:var(--gris-l)}
+.uso--malva small{color:#F3DCE0}
+.logo-lz--blanco{color:#fff}
+.avatar{width:max(64px,7.4cqw);aspect-ratio:1;border-radius:50%;background:var(--porcelana);box-shadow:0 0 0 max(2px,.2cqw) var(--champagne);display:grid;place-items:center;color:var(--champagne)}
+.avatar svg{width:64%;height:64%;overflow:visible}
+.avatar svg *{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+/* Antes y después en la grilla */
+.tile--ad{background:var(--tinta-l);color:#fff}
+.tile--ad small{color:var(--champ-claro)}
+.tile--ad .ad{position:absolute;inset:0 0 46% 0;display:grid;grid-template-columns:1fr 1fr}
+.tile--ad .ad span{display:grid;align-content:end;padding:.5cqw .6cqw;font:600 max(7px,.5cqw)/1 var(--f-l-txt);letter-spacing:.14em;text-transform:uppercase}
+.tile--ad .ad span:first-child{background:#6B4652;color:#EAD3A8}
+.tile--ad .ad span:last-child{background:var(--aqua);color:var(--tinta-l);border-left:max(1px,.12cqw) solid var(--champagne)}
+/* Ritmo sin días */
+.semana{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1cqw;margin-top:2.4cqw}
+.semana .dia{min-height:11cqw}
+.semana .dia b{font:600 max(26px,3cqw)/1 var(--f-l-tit);letter-spacing:-.03em;color:var(--laguna);text-transform:none}
+/* Palabra clave */
+.flujo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8cqw;margin-top:2cqw;counter-reset:f}
+.paso{background:var(--blanco);border:1px solid var(--linea-l);border-radius:1cqw;padding:1.2cqw;display:grid;gap:.6cqw;align-content:start;position:relative}
+.paso::before{counter-increment:f;content:counter(f);width:max(22px,2cqw);aspect-ratio:1;border-radius:50%;background:var(--laguna);color:#fff;display:grid;place-items:center;font:600 var(--fs-k)/1 var(--f-l-txt)}
+.paso p{font:600 var(--fs-c)/1.25 var(--f-l-tit);color:var(--tinta-l)}
+.paso small{font:400 var(--fs-k)/1.45 var(--f-l-txt);color:var(--gris-l)}
+.paso--clave{background:var(--laguna);border-color:var(--laguna)}
+.paso--clave::before{background:var(--champagne)}
+.paso--clave p{color:#fff}.paso--clave small{color:#F3DCE0}
+.claves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4cqw 2.4cqw;margin-top:2cqw}
+.claves .t-s{margin-bottom:.4cqw}
+/* Regalo */
+.regalo .pad{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4cqw;align-items:center}
+.cel{justify-self:center;width:min(100%,21cqw);aspect-ratio:9/18.5;border-radius:2.4cqw;background:var(--tinta-l);padding:.7cqw;box-shadow:0 2cqw 4cqw -1.6cqw rgba(74,42,51,.45)}
+.cel__p{height:100%;border-radius:1.8cqw;background:var(--porcelana);overflow:hidden;display:grid;align-content:start;gap:.7cqw;padding:1.6cqw 1.1cqw}
+.cel__p .logo-lz{font-size:max(9px,.95cqw);justify-self:center}
+.cel__h{font:600 max(12px,1.35cqw)/1.1 var(--f-l-tit);text-align:center;color:var(--tinta-l);letter-spacing:-.02em}
+.cel__h em{font-style:normal;color:var(--laguna)}
+.cel__b{height:max(3px,.3cqw);border-radius:9px;background:var(--aqua-2)}.cel__b i{display:block;width:38%;height:100%;background:var(--laguna);border-radius:9px}
+.cel__q{background:var(--blanco);border:1px solid var(--linea-l);border-radius:.8cqw;padding:.8cqw;display:grid;gap:.6cqw}
+.cel__q span{font:600 max(6px,.5cqw)/1 var(--f-l-txt);letter-spacing:.12em;text-transform:uppercase;color:#82643A}
+.cel__q p{font:600 max(8px,.78cqw)/1.25 var(--f-l-tit);color:var(--tinta-l)}
+.cel__q div{display:grid;grid-template-columns:1fr 1fr;gap:.4cqw}
+.cel__q div i{font:600 max(7px,.66cqw)/1 var(--f-l-txt);font-style:normal;text-align:center;padding:.5cqw;border-radius:9px;border:1px solid var(--linea-l);color:var(--tinta-l)}
+.cel__q div i.on{background:var(--laguna);border-color:var(--laguna);color:#fff}
+.btn-lz{justify-self:start;font:600 var(--fs-c)/1 var(--f-l-txt);color:#fff;background:var(--laguna);padding:.9em 1.4em;border-radius:999px;text-decoration:none;margin-top:.6cqw}
+/* Planes */
+.planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2cqw;margin-top:2.2cqw;align-items:stretch}
+.plan{background:var(--blanco);border:1px solid var(--linea-l);border-radius:1.4cqw;padding:1.8cqw;display:grid;gap:.9cqw;align-content:start;position:relative}
+.plan--top{background:var(--laguna);border-color:var(--laguna);color:#fff}
+.plan__n{font:600 var(--fs-k)/1 var(--f-l-txt);letter-spacing:.14em;text-transform:uppercase;color:var(--laguna)}
+.plan--top .plan__n{color:var(--champ-claro)}
+.plan__t{font:600 max(18px,1.9cqw)/1.1 var(--f-l-tit);letter-spacing:-.02em;color:var(--tinta-l)}
+.plan--top .plan__t{color:#fff}
+.plan__p{font:600 max(24px,2.6cqw)/1 var(--f-l-tit);letter-spacing:-.03em;color:var(--tinta-l)}
+.plan__p small{font:500 var(--fs-k)/1 var(--f-l-txt);letter-spacing:0;color:var(--gris-l);margin-left:.3em}
+.plan--top .plan__p{color:#fff}.plan--top .plan__p small{color:#F3DCE0}
+.plan ul{list-style:none;margin:0;padding:.9cqw 0 0;border-top:1px solid var(--linea-l);display:grid;gap:.55cqw}
+.plan--top ul{border-color:rgba(255,255,255,.25)}
+.plan li{font:400 var(--fs-k)/1.4 var(--f-l-txt);color:var(--gris-l);padding-left:1.1em;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.45em;width:.5em;height:.5em;background:var(--champagne);-webkit-mask:var(--destello) center/contain no-repeat;mask:var(--destello) center/contain no-repeat}
+.plan--top li{color:#F6E4E1}
+.plan li b{color:var(--tinta-l);font-weight:600}
+.plan--top li b{color:#fff}
+.plan__etq{position:absolute;top:-.9em;right:1.4cqw;background:var(--champagne);color:#fff;font:600 var(--fs-k)/1 var(--f-l-txt);letter-spacing:.1em;text-transform:uppercase;padding:.55em .9em;border-radius:999px}
+.planes-nota{display:flex;flex-wrap:wrap;gap:.6cqw 2.4cqw;margin-top:1.6cqw}
+.planes-nota p{font:400 var(--fs-k)/1.45 var(--f-l-txt);color:var(--gris-l)}
+.planes-nota b{color:var(--tinta-l);font-weight:600}
+@container frame (max-width:720px){
+  .semana,.claves,.planes{grid-template-columns:1fr;gap:10px}
+  .flujo{grid-template-columns:1fr 1fr;gap:8px}
+  .regalo .pad{grid-template-columns:1fr}
+  .cel{width:min(100%,240px)}
+  .plan__etq{right:12px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="diente" viewBox="0 0 100 100"><path d="M30 18C19 18 13 29 15 41C17 53 22 60 24 73C26 85 29 92 33.5 92C38 92 39 80 42 70C44 63.5 46 61.5 50 61.5C54 61.5 56 63.5 58 70C61 80 62 92 66.5 92C71 92 74 85 76 73C78 60 83 53 85 41C87 29 81 18 70 18C62 18 58 24 50 24C42 24 38 18 30 18Z"/></symbol>
-    <symbol id="diente-corazon" viewBox="0 0 100 100"><path d="M50 27C45 15 31 10 22 16C11 23 12 40 20 52C26 61 33 68 37 78C39.5 84 40.5 90 43 90C45.5 90 46 80 50 74C54 80 54.5 90 57 90C59.5 90 60.5 84 63 78C67 68 74 61 80 52C88 40 89 23 78 16C70 11 59 14 54 22"/></symbol>
+    <symbol id="diente-corazon" viewBox="30 40 790 790"><path stroke-width="14" d="M378 182C345 122 285 66 205 68C118 72 52 145 57 228C62 312 100 392 160 478C210 550 262 615 312 712"/><path stroke-width="7" d="M362 160C328 118 272 96 214 100C148 106 108 160 104 222C100 300 128 390 186 486C228 556 262 600 292 650"/><path stroke-width="11" d="M272 222C318 242 370 238 412 222C482 196 562 140 652 118"/><path stroke-width="24" d="M698 132C762 168 788 252 766 344C740 452 642 560 562 660C530 702 508 756 498 800"/><path stroke-width="17" d="M318 734C320 640 352 540 402 526C448 516 476 604 490 704C494 744 496 782 498 800"/></symbol>
     <symbol id="i-lupa" viewBox="0 0 100 100"><circle cx="44" cy="44" r="26"/><path d="M63 63l20 20"/></symbol>
     <symbol id="i-pin" viewBox="0 0 100 100"><path d="M50 88S22 60 22 40a28 28 0 0 1 56 0c0 20-28 48-28 48z"/><circle cx="50" cy="40" r="9"/></symbol>
     <symbol id="i-chat" viewBox="0 0 100 100"><path d="M18 26h64v40H44L28 80V66H18z"/></symbol>
@@ -456,7 +535,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 <section class="frame" id="a03" data-id="a03" data-titulo="Cómo trabajamos" data-marca="av">
   <div class="slide av"><div class="pad" style="align-content:center">
     <div class="col" style="gap:1.2cqw">
-      <p class="ceja">Cómo trabajamos · método basado en Víctor Heras</p>
+      <p class="ceja">Cómo trabajamos</p>
       <h2 class="t-l">Primero la idea ganadora. <em>Después la cámara.</em></h2>
     </div>
     <div class="metodo">
@@ -541,20 +620,22 @@ svg.ic{display:inline-block;vertical-align:middle}
 </section>
 
 <!-- B4 Identidad -->
-<section class="frame" id="b04" data-id="b04" data-titulo="Identidad: Luz" data-marca="lz">
+<section class="frame" id="b04" data-id="b04" data-titulo="Identidad: tu logo" data-marca="lz">
   <div class="slide lz identidad"><div class="pad">
     <div class="col" style="gap:1.2cqw">
       <p class="ceja">La identidad</p>
-      <h2 class="t-l">Tu nombre ya es el concepto: <em>luz.</em></h2>
-      <p class="txt">No cambiamos tu logo. Lo ordenamos y lo ponemos a trabajar. El destello que ya tiene debajo de "Odontología" pasa a ser la firma de todo lo que publiques: brillo en una sonrisa, viñeta en un carrusel, separador en la web.</p>
+      <h2 class="t-l">Tu logo de siempre, <em>listo para usar en todos lados.</em></h2>
+      <p class="txt">No lo cambiamos: lo redibujamos en limpio, para que se vea nítido en el perfil, en un carrusel, en la web o impreso. El rombo que tiene debajo de "Odontología" pasa a ser la firma de todo lo que publiques: viñeta en un carrusel, separador en la web, detalle en una historia.</p>
       <div class="piezas">
-        <div><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg></span><p class="chico"><b style="color:var(--tinta-l)">El diente-corazón,</b> tal cual está en tu logo de hoy.</p></div>
-        <div><span class="ico"><span class="destello" style="color:var(--champagne)"></span></span><p class="chico"><b style="color:var(--tinta-l)">El destello,</b> que aparece donde algo brilla o se aclara.</p></div>
+        <div><span class="ico" style="color:var(--champagne);background:var(--porcelana)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg></span><p class="chico"><b style="color:var(--tinta-l)">El diente-corazón,</b> con el mismo trazo de tu logo.</p></div>
+        <div><span class="ico"><span class="destello" style="color:var(--champagne)"></span></span><p class="chico"><b style="color:var(--tinta-l)">El rombo,</b> como firma en cada pieza.</p></div>
         <div><span class="ico" style="background:conic-gradient(#9A5466 0 50%,#EBC9C6 0)"></span><p class="chico"><b style="color:var(--tinta-l)">Malva y rosa palo,</b> la paleta que elegiste, con el oro de tu logo.</p></div>
       </div>
     </div>
-    <div class="muestra-logo" style="padding:0;background:#F2E2D5">
-      <img src="img/logo-luz-pared.jpg" alt="El logo de la Dra. Luz Maciel en la pared del consultorio: diente-corazón dorado, su firma y la palabra Odontología" style="width:100%;height:100%;object-fit:contain">
+    <div class="logo-usos" aria-label="El logo de la Dra. Luz Maciel en tres usos">
+      <div class="uso uso--principal"><span class="logo-lz" style="font-size:max(22px,3.3cqw)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg><span class="nombre">Dra. Luz Maciel</span><span class="esp">Odontología</span><span class="regla"><span class="destello"></span></span></span><small>Versión principal</small></div>
+      <div class="uso uso--malva"><span class="logo-lz logo-lz--blanco" style="font-size:max(13px,1.6cqw)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg><span class="nombre">Dra. Luz Maciel</span><span class="esp">Odontología</span><span class="regla"><span class="destello"></span></span></span><small>Sobre malva</small></div>
+      <div class="uso uso--perfil"><span class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg></span><small>Foto de perfil</small></div>
     </div>
   </div><span class="num"></span></div>
 </section>
@@ -564,7 +645,7 @@ svg.ic{display:inline-block;vertical-align:middle}
   <div class="slide lz"><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
       <div class="col" style="gap:1.2cqw"><p class="ceja">Colores y letras</p><h2 class="t-l">Clínica sin ser fría. <em>Cálida sin ser cursi.</em></h2></div>
-      <p class="txt">Es la paleta que elegiste: rosa palo y malva. Tierna, pero con la seriedad de una profesional. El malva sale del bordó de tu chaqueta de trabajo y el oro, de tu logo.</p>
+      <p class="txt">Es la paleta que elegiste: rosa palo y malva. Tierna, pero con la seriedad de una profesional. El malva sale del bordó de tu uniforme de trabajo y el oro, de tu logo.</p>
     </div>
     <div class="paleta">
       <div class="color" style="background:var(--porcelana)"><b>Base</b><span>#FBF3F1 · fondos</span></div>
@@ -591,7 +672,7 @@ svg.ic{display:inline-block;vertical-align:middle}
       <p class="dato" style="margin-top:.6cqw">Destacados</p>
       <div class="destacados">
         <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente"/></svg></i>Tratamientos</span>
-        <span class="dest"><i><span class="destello" style="font-size:.9em"></span></i>Antes y después</span>
+        <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="28" width="32" height="44" rx="6"/><rect x="52" y="28" width="32" height="44" rx="6" style="fill:currentColor"/></svg></i>Antes y después</span>
         <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chat"/></svg></i>Preguntas</span>
         <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-cal"/></svg></i>Turnos</span>
         <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-pin"/></svg></i>Consultorio</span>
@@ -599,12 +680,12 @@ svg.ic{display:inline-block;vertical-align:middle}
     </div>
     <div class="feed" aria-label="Ejemplo de grilla de Instagram">
       <div class="tile tile--laguna"><span class="destello"></span><small>Reel</small><p>Puedo saber si tomás tereré mirándote los dientes.</p></div>
-      <div class="tile tile--foto"><img src="img/dra-luz-consultorio.jpg" alt=""><div class="cap"><small style="color:var(--champ-claro)">Hola, soy Luz</small><p>Por qué elegí rehabilitación oral</p></div></div>
+      <div class="tile tile--foto"><img src="img/dra-luz-consultorio.jpg" alt=""><div class="cap"><small style="color:var(--champ-claro)">Quién es Luz</small><p>Por qué elegí rehabilitación oral</p></div></div>
       <div class="tile tile--porcelana"><div class="diente"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente"/></svg></div><small>Guía</small><p>Qué pasa cuando falta una muela</p></div>
       <div class="tile tile--porcelana"><span class="vs">Sí / No</span><small>Carrusel</small><p>Hábitos que gastan tu esmalte</p></div>
       <div class="tile tile--laguna"><span class="destello"></span><small>Mito</small><p>"Si no duele, está todo bien."</p></div>
       <div class="tile tile--foto"><img src="img/dra-luz-maciel.jpg" alt="" style="object-position:70% 30%"><div class="cap"><small style="color:var(--champ-claro)">Reel</small><p>Te explico tu radiografía</p></div></div>
-      <div class="tile tile--tinta"><span class="destello"></span><small>Antes y después</small><p>Volvió a masticar de los dos lados</p></div>
+      <div class="tile tile--ad"><div class="ad" aria-hidden="true"><span>Antes</span><span>Después</span></div><small>Caso real</small><p>Volvió a masticar de los dos lados</p></div>
       <div class="tile tile--aqua"><small>Preguntas</small><p>¿El blanqueamiento daña el esmalte?</p></div>
       <div class="tile tile--laguna"><span class="destello"></span><small>Reel</small><p>Una muela que falta mueve a todas las demás.</p></div>
     </div>
@@ -655,18 +736,18 @@ svg.ic{display:inline-block;vertical-align:middle}
 <section class="frame" id="b09" data-id="b09" data-titulo="Banco de ganchos" data-marca="lz">
   <div class="slide lz"><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
-      <div class="col" style="gap:1.2cqw"><p class="ceja">Banco de ganchos · los primeros 5 segundos</p><h2 class="t-l">Ocho maneras de empezar <em>que frenan el dedo.</em></h2></div>
-      <p class="txt">Le hablan a quien todavía no está buscando dentista. Ninguno arranca con "hola, soy" ni con "hoy te explico". Los tres destacados ya tienen guion.</p>
+      <div class="col" style="gap:1.2cqw"><p class="ceja">Banco de ganchos · los primeros segundos</p><h2 class="t-l">Ocho maneras de empezar <em>que frenan el dedo.</em></h2></div>
+      <p class="txt">Cada gancho va contra algo que la gente da por hecho, se entiende en un segundo y habla de algo que cualquiera hace todos los días. Ninguno arranca con "hola, soy". Los tres destacados ya tienen guion.</p>
     </div>
     <div class="ganchos">
       <div class="gancho gancho--top"><p>"Puedo saber si tomás tereré solo mirándote los dientes."</p><span>Curiosidad · guion 1</span></div>
       <div class="gancho gancho--top"><p>"Una muela que falta mueve a todas las demás."</p><span>Especialidad · guion 2</span></div>
-      <div class="gancho gancho--top"><p>"Cepillarte apenas terminás de comer puede gastar tus dientes."</p><span>Contracorriente · guion 3</span></div>
-      <div class="gancho"><p>"Lo que más plata te va a costar en el dentista es lo que hoy no te duele."</p><span>Contracorriente</span></div>
-      <div class="gancho"><p>"Hay gente que se tapa la boca para reírse y ni se da cuenta."</p><span>Deseo</span></div>
-      <div class="gancho"><p>"Blanqueamiento de farmacia contra blanqueamiento en consultorio."</p><span>Comparación</span></div>
+      <div class="gancho gancho--top"><p>"Cepillarte después de cada comida puede estar arruinando tu sonrisa."</p><span>Contracorriente · guion 3</span></div>
+      <div class="gancho"><p>"El cepillo duro no limpia más. Gasta más."</p><span>Contracorriente</span></div>
+      <div class="gancho"><p>"El dentista más caro es el que no fuiste a ver a tiempo."</p><span>Contracorriente</span></div>
+      <div class="gancho"><p>"Tres cosas que hacés todos los días y que una dentista nunca haría."</p><span>Top</span></div>
+      <div class="gancho"><p>"Blanqueamiento de farmacia o de consultorio: cuál gasta tu esmalte."</p><span>Comparación</span></div>
       <div class="gancho"><p>"Le pregunté a mi mamá por qué le tiene miedo al dentista."</p><span>Entrevista</span></div>
-      <div class="gancho"><p>"Lo primero que alguien mira en una primera cita."</p><span>Humor</span></div>
     </div>
   </div><span class="num"></span></div>
 </section>
@@ -686,7 +767,7 @@ svg.ic{display:inline-block;vertical-align:middle}
         <tr><td>Contexto</td><td>"No es que te lavás mal"</td><td>Y no es porque te lavés mal. La yerba, el café y el vino tienen pigmentos que se van pegando al esmalte.</td><td>Primer plano de la guampa; corte a una taza de café.</td></tr>
         <tr><td>Enseñanza</td><td>"Agua + limpieza"</td><td>Lo que más ayuda: enjuagarte con agua después y hacerte una limpieza con pulido cada seis meses. Eso solo ya saca buena parte de esas manchas.</td><td>Luz muestra el cepillo de profilaxis en el sillón.</td></tr>
         <tr class="clave"><td>Puente</td><td>"Después, el blanco"</td><td>Y si querés un tono más claro, ahí recién hablamos de blanqueamiento, hecho en consultorio y cuidando el esmalte.</td><td>Plano medio en el consultorio, logo de fondo.</td></tr>
-        <tr><td>Pedido</td><td>"Comentá SONRISA"</td><td>Comentá SONRISA y te mando por WhatsApp los tres hábitos para que el tereré no te manche.</td><td>Vuelve a la guampa, toma un sorbo y sonríe.</td></tr>
+        <tr><td>Pedido</td><td>"Comentá SONRISA"</td><td>Comentá SONRISA y te mando un autochequeo de dos minutos. Ahí también están los hábitos para que el tereré no te manche.</td><td>Vuelve a la guampa, toma un sorbo y sonríe.</td></tr>
       </tbody>
     </table></div>
   </div><span class="num"></span></div>
@@ -707,7 +788,7 @@ svg.ic{display:inline-block;vertical-align:middle}
         <tr><td>Contexto</td><td>"Como no se ve…"</td><td>Mucha gente se saca una muela y, como atrás no se ve, la deja así.</td><td>Detalle del hueco en el modelo.</td></tr>
         <tr><td>Enseñanza</td><td>"Se inclinan · baja · un solo lado"</td><td>Pero los dientes de al lado se empiezan a inclinar hacia el hueco, el de arriba baja, y terminás masticando de un solo lado. Con los años eso cambia tu mordida.</td><td>Luz inclina las piezas vecinas con el dedo, muy cerca.</td></tr>
         <tr class="clave"><td>Puente</td><td>"Rehabilitación oral"</td><td>Por eso me especialicé en rehabilitación oral: en devolverle a tu boca lo que le falta antes de que se acomode mal.</td><td>Plano medio, Luz con el modelo completo otra vez.</td></tr>
-        <tr><td>Pedido</td><td>"Comentá SONRISA"</td><td>Si te falta alguna pieza, comentá SONRISA y te explico por WhatsApp qué opciones tenés.</td><td>Sonríe y deja el modelo en la mesa.</td></tr>
+        <tr><td>Pedido</td><td>"Comentá SONRISA"</td><td>Si te falta alguna pieza, comentá SONRISA: te mando el autochequeo y, con tu resultado, vemos qué opciones tenés.</td><td>Sonríe y deja el modelo en la mesa.</td></tr>
       </tbody>
     </table></div>
   </div><span class="num"></span></div>
@@ -718,44 +799,87 @@ svg.ic{display:inline-block;vertical-align:middle}
   <div class="slide lz guion"><div class="pad">
     <div class="col" style="gap:1.1cqw">
       <p class="ceja">Guion 3 · mitos y verdades</p>
-      <h2 class="t-m">"Cepillarte apenas terminás de comer <em>puede gastar tus dientes."</em></h2>
-      <dl class="ficha"><div><dt>Formato A</dt><dd>Reel dinámico en una cocina o comedor, 25 a 30 s</dd></div><div><dt>Formato B</dt><dd>Carrusel "Esto sí, esto no": cinco hábitos que cuidan o gastan el esmalte</dd></div><div><dt>Necesita</dt><dd>Un vaso de jugo de naranja o pomelo, un cepillo y un reloj o celular con cronómetro</dd></div><div><dt>Caption</dt><dd>El cepillo no siempre va primero.</dd></div></dl>
+      <h2 class="t-m">"Cepillarte después de cada comida <em>puede estar arruinando tu sonrisa."</em></h2>
+      <dl class="ficha"><div><dt>Formato A</dt><dd>Reel en una cocina o comedor: Luz frena a alguien que va al baño con el cepillo, 25 a 30 s</dd></div><div><dt>Formato B</dt><dd>Carrusel "Esto sí, esto no": cinco hábitos que cuidan o gastan el esmalte</dd></div><div><dt>Necesita</dt><dd>Un vaso de jugo de naranja, una gaseosa, un cepillo y un cronómetro en pantalla</dd></div><div><dt>Caption</dt><dd>Sí, leíste bien. El cepillo no siempre va primero.</dd></div></dl>
     </div>
     <div class="tabla-wrap"><table class="tomas">
       <thead><tr><th scope="col">Paso</th><th scope="col">En pantalla</th><th scope="col">Luz dice</th><th scope="col">Toma</th></tr></thead>
       <tbody>
-        <tr class="clave"><td>Gancho</td><td>"¿Cepillo ya?"</td><td>Cepillarte apenas terminás de comer puede gastar tus dientes.</td><td>Luz con el cepillo en la mano, frena antes de usarlo.</td></tr>
-        <tr><td>Contexto</td><td>"Después de algo ácido"</td><td>Pasa sobre todo después de algo ácido: jugo de naranja, pomelo, gaseosa o vino.</td><td>Vaso de jugo en primer plano.</td></tr>
-        <tr><td>Enseñanza</td><td>"Agua · 30 minutos"</td><td>El ácido ablanda el esmalte por un rato. Si cepillás justo ahí, lo gastás. Lo ideal es enjuagarte con agua y esperar unos 30 minutos.</td><td>Cronómetro en pantalla; Luz se enjuaga con agua.</td></tr>
-        <tr class="clave"><td>Puente</td><td>"Cuidar es más barato"</td><td>Son detalles chicos que siempre explico en la consulta, porque cuidar sale mucho más barato que reparar.</td><td>Corte al consultorio, Luz con el ambo.</td></tr>
-        <tr><td>Pedido</td><td>"Comentá SONRISA"</td><td>Comentá SONRISA y te mando la lista de hábitos que más cuidan tu esmalte.</td><td>Cierra con el cepillo, ahora sí.</td></tr>
+        <tr class="clave"><td>Gancho</td><td>"¡Pará!"</td><td>Cepillarte después de cada comida puede estar arruinando tu sonrisa.</td><td>Alguien termina de comer y sale con el cepillo; Luz se lo saca de la mano y mira a cámara.</td></tr>
+        <tr><td>Contexto</td><td>"Después de algo ácido"</td><td>Sí, ya sé, toda la vida nos dijeron lo contrario. Pero si comiste o tomaste algo ácido, como jugo de naranja, gaseosa o vino, cepillarte enseguida le hace daño a tu esmalte.</td><td>Jugo y gaseosa en primer plano.</td></tr>
+        <tr><td>Enseñanza</td><td>"Agua ahora · cepillo después"</td><td>El ácido ablanda el esmalte por un rato. Si cepillás justo ahí, lo vas gastando de a poco. Primero enjuagate con agua y esperá entre media hora y una hora para cepillarte.</td><td>Cronómetro en pantalla; la persona se enjuaga con agua.</td></tr>
+        <tr class="clave"><td>Puente</td><td>"El esmalte no vuelve"</td><td>El esmalte gastado no vuelve a crecer. Por eso en la consulta te explico estos detalles antes de que haga falta reparar.</td><td>Corte al consultorio, Luz con el uniforme.</td></tr>
+        <tr><td>Pedido</td><td>"Comentá SONRISA"</td><td>Comentá SONRISA y te mando el autochequeo de dos minutos para saber cómo está tu sonrisa.</td><td>Le devuelve el cepillo: "ahora sí".</td></tr>
       </tbody>
     </table></div>
   </div><span class="num"></span></div>
 </section>
 
 <!-- B10 Ritmo -->
-<section class="frame" id="b10" data-id="b10" data-titulo="El ritmo de cada semana" data-marca="lz">
+<section class="frame" id="b10" data-id="b10" data-titulo="Cuánto publicamos" data-marca="lz">
   <div class="slide lz"><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
-      <div class="col" style="gap:1.2cqw"><p class="ceja">El ritmo de cada semana</p><h2 class="t-l">Siempre el mismo esquema, <em>para no depender de la inspiración.</em></h2></div>
-      <p class="txt">Pensado para que el consultorio siga primero. La cantidad de piezas por mes se ajusta según el paquete que elijas.</p>
+      <div class="col" style="gap:1.2cqw"><p class="ceja">Cuánto publicamos</p><h2 class="t-l">Una cantidad fija por semana. <em>El día y la hora, no importan.</em></h2></div>
+      <p class="txt">Instagram le muestra cada publicación primero a un grupo chico de gente que no te sigue. Si se frena a mirarla, la sigue mostrando, sea martes a la mañana o domingo a la noche. Por eso publicamos cuando la pieza está lista, sin atarte a un calendario fijo.</p>
     </div>
-    <div class="ritmo">
-      <div class="dia" style="--c:#9A5466"><b>Lun</b><p>Reel</p><small>Mito o hábito de todos los días</small></div>
-      <div class="dia dia--libre" style="--c:#EAD8D5"><b>Mar</b><p>Historias</p><small>Encuesta o caja de preguntas</small></div>
-      <div class="dia" style="--c:#B8955A"><b>Mié</b><p>Carrusel</p><small>Guía que se guarda</small></div>
-      <div class="dia dia--libre" style="--c:#EAD8D5"><b>Jue</b><p>Historias</p><small>Un día en el consultorio</small></div>
-      <div class="dia" style="--c:#4A2A33"><b>Vie</b><p>Reel</p><small>Rehabilitación o caso real</small></div>
-      <div class="dia dia--libre" style="--c:#EAD8D5"><b>Sáb</b><p>Libre</p><small>Respuestas y comentarios</small></div>
-      <div class="dia dia--libre" style="--c:#EAD8D5"><b>Dom</b><p>Descanso</p><small>Se reprograma lo que pegó</small></div>
+    <div class="semana">
+      <div class="dia" style="--c:#9A5466"><b>2 reels</b><p>Por semana</p><small>Mitos, hábitos o tu especialidad. Son los que traen gente nueva.</small></div>
+      <div class="dia" style="--c:#B8955A"><b>1 carrusel</b><p>Por semana</p><small>Una guía que la gente guarda y le manda a alguien por mensaje.</small></div>
+      <div class="dia" style="--c:#4A2A33"><b>Historias</b><p>Varias veces por semana</p><small>Encuestas, preguntas y el día a día del consultorio, para quien ya te sigue.</small></div>
+      <div class="dia" style="--c:#EBC9C6"><b>Lo que pega</b><p>Se repite</p><small>Si un video funciona, se vuelve a contar en otro formato y se sigue con el mismo tema.</small></div>
     </div>
     <div class="resumen">
-      <div><b>2</b><p class="chico">reels por semana</p></div>
-      <div><b>1</b><p class="chico">carrusel por semana</p></div>
+      <div><b>12</b><p class="chico">piezas al mes en el plan recomendado</p></div>
       <div><b>1</b><p class="chico">mañana de grabación al mes, en el consultorio</p></div>
-      <div><b>SONRISA</b><p class="chico">la única palabra clave, respondida por WhatsApp</p></div>
+      <div><b>SONRISA</b><p class="chico">una sola palabra clave, que se responde sola</p></div>
     </div>
+  </div><span class="num"></span></div>
+</section>
+
+<!-- B10b Palabra clave -->
+<section class="frame" id="b10b" data-id="b10b" data-titulo="Qué pasa cuando alguien comenta SONRISA" data-marca="lz">
+  <div class="slide lz"><div class="pad" style="align-content:center">
+    <div class="g2" style="align-items:end;gap:3cqw">
+      <div class="col" style="gap:1.2cqw"><p class="ceja">La palabra clave</p><h2 class="t-l">Alguien comenta SONRISA. <em>Esto pasa solo, a cualquier hora.</em></h2></div>
+      <p class="txt">El pedido de cada video es siempre el mismo: comentar una palabra a cambio de algo útil. No hay que estar mirando el celular: la respuesta sale sola y vos solo atendés a quien ya te escribe por WhatsApp con ganas de un turno.</p>
+    </div>
+    <div class="flujo">
+      <div class="paso"><p>Comenta SONRISA</p><small>En cualquier reel o carrusel. Comentar también le dice a Instagram que la publicación interesa.</small></div>
+      <div class="paso"><p>Recibe un mensaje privado</p><small>En segundos le llega el link y, en el comentario, una respuesta: "¡Te lo mandé por mensaje!".</small></div>
+      <div class="paso paso--clave"><p>Hace el autochequeo</p><small>Ocho preguntas de sí o no, desde el celular, sin descargar nada.</small></div>
+      <div class="paso"><p>Ve su resultado</p><small>Con un consejo por cada cosa que marcó: encías, sensibilidad, piezas que faltan, prótesis.</small></div>
+      <div class="paso"><p>Te escribe por WhatsApp</p><small>Un botón le abre tu chat con el mensaje ya escrito y su resultado. Vos solo das el turno.</small></div>
+    </div>
+    <div class="claves">
+      <div><p class="t-s">Por qué una sola palabra</p><p class="chico">Es más fácil de recordar para tus seguidores y para vos. Si un tema pega mucho, sumamos una segunda palabra con su propio regalo, por ejemplo BLANCO con una guía de blanqueamiento.</p></div>
+      <div><p class="t-s">Con qué se responde</p><p class="chico">Con ManyChat, una herramienta oficial conectada a tu Instagram. La configuramos nosotros. Para empezar alcanza el plan gratis; si la cuenta crece mucho, el plan pago se cotiza aparte.</p></div>
+      <div><p class="t-s">Cómo sabemos quién escribió</p><p class="chico">Cada persona que comenta queda guardada con su nombre y la publicación de la que vino. Cada mes vemos cuántos comentaron, cuántos hicieron el autochequeo y cuántos pidieron turno.</p></div>
+    </div>
+  </div><span class="num"></span></div>
+</section>
+
+<!-- B10c Regalo -->
+<section class="frame" id="b10c" data-id="b10c" data-titulo="El regalo: autochequeo de sonrisa" data-marca="lz">
+  <div class="slide lz aqua regalo"><div class="pad">
+    <div class="col" style="gap:1.2cqw">
+      <p class="ceja">Lo que reciben</p>
+      <h2 class="t-l">Un autochequeo de sonrisa <em>de dos minutos.</em></h2>
+      <p class="txt">Una guía en PDF se descarga y se olvida. El autochequeo se responde, le habla a cada persona de su caso y termina en tu WhatsApp con el resultado escrito. Así, cuando te escriben, ya sabés por qué consultan.</p>
+      <ul class="lista-lz">
+        <li><span><b>Ocho preguntas</b> sobre encías, sensibilidad, piezas que faltan, prótesis, bruxismo, tereré y café, controles y fotos.</span></li>
+        <li><span><b>Un resultado claro:</b> "en buen camino", "algunas cosas para cuidar" o "vale la pena revisarlo en consulta".</span></li>
+        <li><span><b>Con tu marca y tu voz,</b> y con la aclaración de que no reemplaza una consulta.</span></li>
+      </ul>
+      <a class="btn-lz" href="https://cristoferchica.github.io/marca-personal/luz/autochequeo/" target="_blank" rel="noopener">Probar el autochequeo</a>
+    </div>
+    <div class="cel" aria-hidden="true"><div class="cel__p">
+      <span class="logo-lz"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg><span class="nombre">Dra. Luz Maciel</span><span class="esp">Odontología</span><span class="regla"><span class="destello"></span></span></span>
+      <p class="cel__h">¿Cómo está <em>tu sonrisa?</em></p>
+      <div class="cel__b"><i></i></div>
+      <div class="cel__q"><span>Pregunta 3 de 8</span><p>¿Te falta alguna muela o diente que no reemplazaste?</p><div><i class="on">Sí</i><i>No</i></div></div>
+      <div class="cel__q"><span>Pregunta 4 de 8</span><p>¿Tenés arreglos o prótesis que se mueven o te molestan?</p><div><i>Sí</i><i>No</i></div></div>
+      <div class="cel__q"><span>Pregunta 5 de 8</span><p>¿Te despertás con la mandíbula cansada?</p><div><i>Sí</i><i>No</i></div></div>
+    </div></div>
   </div><span class="num"></span></div>
 </section>
 
@@ -769,11 +893,11 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="meses">
       <div class="mes mes--ahora"><p class="mes__n">Diciembre</p><p class="mes__t">Puesta a punto</p><ul><li>Bio, foto y destacados</li><li>Plantillas con la marca</li><li>Primera grabación</li><li>30 ideas filtradas</li></ul><p class="meta">Meta: perfil listo y 4 piezas grabadas</p></div>
       <div class="mes"><p class="mes__n">Enero</p><p class="mes__t">Dar la cara</p><ul><li>Quién es Luz y por qué rehabilitación</li><li>Mitos más comunes</li><li>Blanqueamiento antes de las vacaciones</li></ul><p class="meta">Meta: reels al 40% de tus seguidores</p></div>
-      <div class="mes"><p class="mes__n">Febrero</p><p class="mes__t">Hábitos y vuelta a clases</p><ul><li>Control de los chicos antes de clases</li><li>10 ideas en 2 formatos</li><li>Se diseña la web</li></ul><p class="meta">Meta: <span class="ph">[N]</span> mensajes con SONRISA</p></div>
+      <div class="mes"><p class="mes__n">Febrero</p><p class="mes__t">Hábitos y vuelta a clases</p><ul><li>Control de los chicos antes de clases</li><li>10 ideas en 2 formatos</li><li>Se diseña la web</li></ul><p class="meta">Meta: <span class="ph">[N]</span> autochequeos completos</p></div>
       <div class="mes mes--web"><span class="etq-web"><span class="destello"></span>Web</span><p class="mes__n">Marzo</p><p class="mes__t">Especialista</p><ul><li>Lanzamiento de la web</li><li>Casos de rehabilitación con permiso</li><li>Lo que pegó, en 3 formatos</li></ul><p class="meta">Meta: <span class="ph">[N]</span> turnos desde redes</p></div>
       <div class="mes"><p class="mes__n">Abril</p><p class="mes__t">Confianza</p><ul><li>Testimonios de pacientes</li><li>Preguntas frecuentes</li><li>Perfil de Google con reseñas</li></ul><p class="meta">Meta: <span class="ph">[N]</span> reseñas en Google</p></div>
       <div class="mes"><p class="mes__n">Mayo</p><p class="mes__t">Comunidad</p><ul><li>Día de la Madre: la sonrisa de mamá</li><li>Colaboraciones con otros profesionales</li><li>Historias en vivo</li></ul><p class="meta">Meta: <span class="ph">[N]</span> seguidores nuevos</p></div>
-      <div class="mes"><p class="mes__n">Junio</p><p class="mes__t">Referente</p><ul><li>Guía descargable de la web</li><li>Pauta chica hacia la web</li><li>Charla o vivo con otra cuenta</li></ul><p class="meta">Meta: agenda con <span class="ph">[N]</span> turnos al mes</p></div>
+      <div class="mes"><p class="mes__n">Junio</p><p class="mes__t">Referente</p><ul><li>El autochequeo, también en la web</li><li>Pauta chica hacia la web</li><li>Charla o vivo con otra cuenta</li></ul><p class="meta">Meta: agenda con <span class="ph">[N]</span> turnos al mes</p></div>
     </div>
     <div class="etapas" aria-hidden="true"><span>Mes 1 · ordenar</span><span>Probar ideas</span><span>Web + especialidad</span><span>Comunidad y referencia</span></div>
   </div><span class="num"></span></div>
@@ -790,7 +914,7 @@ svg.ic{display:inline-block;vertical-align:middle}
         <li><span><b>Turnos en un toque:</b> el botón abre WhatsApp con el mensaje ya escrito.</span></li>
         <li><span><b>Tratamientos explicados</b> como en tus videos, con los reels adentro.</span></li>
         <li><span><b>Casos y testimonios</b> de rehabilitación, con permiso de cada paciente.</span></li>
-        <li><span><b>Movimiento con cuidado:</b> el destello y el halo de luz animados, sin que pese en el celular.</span></li>
+        <li><span><b>Movimiento con cuidado:</b> el rombo y el halo de luz animados, sin que pese en el celular.</span></li>
       </ul>
       
     </div>
@@ -805,20 +929,52 @@ svg.ic{display:inline-block;vertical-align:middle}
   </div><span class="num"></span></div>
 </section>
 
-<!-- B13 Medición -->
-<section class="frame" id="b13" data-id="b13" data-titulo="Cómo medimos" data-marca="lz">
+<!-- B13 Planes -->
+<section class="frame" id="b13" data-id="b13" data-titulo="Planes" data-marca="lz">
   <div class="slide lz"><div class="pad" style="align-content:center">
-    <div class="col" style="gap:1.2cqw;max-width:66cqw">
-      <p class="ceja">Cómo medimos</p>
-      <h2 class="t-l">Seis números, <em>revisados juntos una vez al mes.</em></h2>
+    <div class="g2" style="align-items:end;gap:3cqw">
+      <div class="col" style="gap:1.2cqw"><p class="ceja">Planes</p><h2 class="t-l">Tres formas de arrancar. <em>Vos elegís el ritmo.</em></h2></div>
+      <p class="txt">Todos incluyen ideas, guiones, edición y diseño con tu marca, la grabación en el consultorio y SONRISA con el autochequeo funcionando. Cambia cuánto publicamos y cuánto te acompañamos.</p>
     </div>
-    <div class="metricas">
-      <div class="col tope"><p class="t-s">Vistas contra seguidores</p><p class="chico">Según Víctor Heras, en una cuenta sana los reels llegan a entre el 40 y el 100% de los seguidores. Es la primera señal de que el contenido funciona.</p></div>
-      <div class="col tope"><p class="t-s">Retención de los primeros segundos</p><p class="chico">Dice si el gancho frena el dedo. Si está baja, se cambia el gancho, no el resto.</p></div>
-      <div class="col tope"><p class="t-s">Guardados y compartidos</p><p class="chico">La gente guarda lo que le sirve y comparte lo que le quiere mostrar a alguien. Es la señal de autoridad.</p></div>
-      <div class="col tope"><p class="t-s">Comentarios con SONRISA</p><p class="chico">Cuántas personas pidieron algo y de qué video vino cada una.</p></div>
-      <div class="col tope"><p class="t-s">Turnos agendados desde redes</p><p class="chico">Lo que de verdad importa. Se anota en la primera respuesta por WhatsApp: "¿cómo nos conociste?".</p></div>
-      <div class="col tope"><p class="t-s">Tratamientos de rehabilitación</p><p class="chico">Cuántos de esos turnos terminan en tu especialidad, que es el ticket más alto.</p></div>
+    <div class="planes">
+      <div class="plan">
+        <p class="plan__n">Plan 1</p><p class="plan__t">Arranque</p>
+        <p class="plan__p">490.000 Gs<small>al mes</small></p>
+        <ul>
+          <li><b>8 piezas al mes:</b> 1 reel y 1 carrusel por semana</li>
+          <li>1 mañana de grabación al mes</li>
+          <li>Perfil, foto y destacados renovados</li>
+          <li>SONRISA y el autochequeo configurados</li>
+        </ul>
+      </div>
+      <div class="plan plan--top">
+        <span class="plan__etq">Recomendado</span>
+        <p class="plan__n">Plan 2</p><p class="plan__t">Constancia</p>
+        <p class="plan__p">690.000 Gs<small>al mes</small></p>
+        <ul>
+          <li><b>12 piezas al mes:</b> 2 reels y 1 carrusel por semana</li>
+          <li>Todo lo del plan Arranque</li>
+          <li>Ideas de historias para cada semana</li>
+          <li>Lo que pega, rehecho en otro formato</li>
+          <li>Reunión mensual con los números</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <p class="plan__n">Plan 3</p><p class="plan__t">Referente</p>
+        <p class="plan__p">950.000 Gs<small>al mes</small></p>
+        <ul>
+          <li><b>16 piezas al mes:</b> 3 reels y 1 carrusel por semana</li>
+          <li>Todo lo del plan Constancia</li>
+          <li>2 mañanas de grabación al mes</li>
+          <li>Respuesta de comentarios y mensajes de Instagram</li>
+          <li>Perfil de Google con reseñas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="planes-nota">
+      <p><b>Mínimo 3 meses:</b> es lo que tarda en verse qué temas funcionan.</p>
+      <p><b>La web</b> se cotiza aparte, en febrero.</p>
+      <p><b>La pauta</b> en Instagram, si se suma, se paga aparte.</p>
     </div>
   </div><span class="num"></span></div>
 </section>
@@ -830,8 +986,8 @@ svg.ic{display:inline-block;vertical-align:middle}
       <p class="ceja">Próximos pasos</p>
       <h2 class="t-l">Si te gusta el camino, <em>arrancamos en diciembre.</em></h2>
       <ol class="lista-pasos">
-        <li><span>Revisás la propuesta y dejás comentarios en cada lámina.</span></li>
-        <li><span>Te presentamos el presupuesto con tres paquetes para elegir.</span></li>
+        <li><span>Elegís el plan que mejor te queda.</span></li>
+        <li><span>Conectamos tu Instagram y dejamos andando SONRISA con el autochequeo.</span></li>
         <li><span>Primera mañana de grabación en el consultorio: <span class="ph" style="color:var(--tinta-l)">[fecha]</span>.</span></li>
         <li><span>Perfil renovado y primeras publicaciones antes de fin de año.</span></li>
       </ol>
