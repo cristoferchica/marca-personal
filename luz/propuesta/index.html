@@ -237,7 +237,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 .tile--foto::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(74,42,51,.75),rgba(74,42,51,0) 55%)}
 .tile--foto .cap{position:absolute;left:.9cqw;right:.9cqw;bottom:.9cqw;z-index:1;color:#fff;display:grid;gap:.3cqw}
 .tile .diente{position:absolute;inset:18% 22% auto;color:var(--laguna);opacity:.9}
-.tile .diente svg *{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tile .diente svg *{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .tile .vs{font:700 max(16px,2cqw)/1 var(--f-l-tit);color:var(--laguna)}
 .destacados{display:flex;gap:1.2cqw;flex-wrap:wrap;margin-top:1.4cqw}
 .dest{display:grid;justify-items:center;gap:.5cqw;font:500 var(--fs-k)/1.2 var(--f-l-txt);color:var(--gris-l)}
@@ -406,6 +406,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 .logo-lz--blanco{color:#fff}
 .avatar{width:max(64px,7.4cqw);aspect-ratio:1;border-radius:50%;background:var(--porcelana);box-shadow:0 0 0 max(2px,.2cqw) var(--champagne);display:grid;place-items:center;color:var(--champagne)}
 .avatar svg{width:64%;height:64%;overflow:visible}
+.avatar--foto{overflow:hidden}.avatar--foto img{width:100%;height:100%;object-fit:cover;object-position:62% 30%;display:block}
 .avatar svg *{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 /* Antes y después en la grilla */
 .tile--ad{background:var(--tinta-l);color:#fff}
@@ -541,7 +542,7 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="metodo">
       <div class="bloque"><span class="seg">Paso 1</span><p class="t-s">Escuchar</p><p class="chico">Qué te preguntan tus pacientes, qué les da miedo, qué tratamiento querés que te pidan más.</p></div>
       <div class="bloque"><span class="seg">Paso 2</span><p class="t-s">Sacar 30 ideas y elegir</p><p class="chico">Nos quedamos solo con las que más chances tienen de llegar a gente que todavía no te conoce.</p></div>
-      <div class="bloque"><span class="seg">Paso 3</span><p class="t-s">Grabar en tandas</p><p class="chico">Una mañana al mes en el consultorio deja lista la mayor parte del contenido.</p></div>
+      <div class="bloque"><span class="seg">Paso 3</span><p class="t-s">Grabar en tandas</p><p class="chico">Con el celular y un trípode, en una tanda por semana. Cada guion dice qué decir y cómo encuadrar.</p></div>
       <div class="bloque"><span class="seg">Paso 4</span><p class="t-s">Medir y repetir</p><p class="chico">Pega 1 o 2 de cada 10. Lo que pega se rehace en otros formatos.</p></div>
     </div>
     <ul class="reglas">
@@ -625,7 +626,7 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="col" style="gap:1.2cqw">
       <p class="ceja">La identidad</p>
       <h2 class="t-l">Tu logo de siempre, <em>listo para usar en todos lados.</em></h2>
-      <p class="txt">No lo cambiamos: lo redibujamos en limpio, para que se vea nítido en el perfil, en un carrusel, en la web o impreso. El rombo que tiene debajo de "Odontología" pasa a ser la firma de todo lo que publiques: viñeta en un carrusel, separador en la web, detalle en una historia.</p>
+      <p class="txt">No lo cambiamos: lo redibujamos en limpio, para que se vea nítido en un carrusel, en la web o impreso. En el perfil va tu cara, porque la marca sos vos. El rombo que tiene debajo de "Odontología" pasa a ser la firma de todo lo que publiques: viñeta en un carrusel, separador en la web, detalle en una historia.</p>
       <div class="piezas">
         <div><span class="ico" style="color:var(--champagne);background:var(--porcelana)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg></span><p class="chico"><b style="color:var(--tinta-l)">El diente-corazón,</b> con el mismo trazo de tu logo.</p></div>
         <div><span class="ico"><span class="destello" style="color:var(--champagne)"></span></span><p class="chico"><b style="color:var(--tinta-l)">El rombo,</b> como firma en cada pieza.</p></div>
@@ -635,7 +636,7 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="logo-usos" aria-label="El logo de la Dra. Luz Maciel en tres usos">
       <div class="uso uso--principal"><span class="logo-lz" style="font-size:max(22px,3.3cqw)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg><span class="nombre">Dra. Luz Maciel</span><span class="esp">Odontología</span><span class="regla"><span class="destello"></span></span></span><small>Versión principal</small></div>
       <div class="uso uso--malva"><span class="logo-lz logo-lz--blanco" style="font-size:max(13px,1.6cqw)"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg><span class="nombre">Dra. Luz Maciel</span><span class="esp">Odontología</span><span class="regla"><span class="destello"></span></span></span><small>Sobre malva</small></div>
-      <div class="uso uso--perfil"><span class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg></span><small>Foto de perfil</small></div>
+      <div class="uso uso--perfil"><span class="avatar avatar--foto"><img src="img/dra-luz-maciel.jpg" alt="Foto de perfil: la Dra. Luz Maciel sonriendo"></span><small>Perfil: siempre vos</small></div>
     </div>
   </div><span class="num"></span></div>
 </section>
@@ -671,7 +672,7 @@ svg.ic{display:inline-block;vertical-align:middle}
       <p class="txt">Tres plantillas que se alternan: tu cara, una frase en malva y una guía en rosa claro. Con eso el perfil se ve ordenado aunque se publique rápido.</p>
       <p class="dato" style="margin-top:.6cqw">Destacados</p>
       <div class="destacados">
-        <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente"/></svg></i>Tratamientos</span>
+        <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg></i>Tratamientos</span>
         <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="28" width="32" height="44" rx="6"/><rect x="52" y="28" width="32" height="44" rx="6" style="fill:currentColor"/></svg></i>Antes y después</span>
         <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-chat"/></svg></i>Preguntas</span>
         <span class="dest"><i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-cal"/></svg></i>Turnos</span>
@@ -681,7 +682,7 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="feed" aria-label="Ejemplo de grilla de Instagram">
       <div class="tile tile--laguna"><span class="destello"></span><small>Reel</small><p>Puedo saber si tomás tereré mirándote los dientes.</p></div>
       <div class="tile tile--foto"><img src="img/dra-luz-consultorio.jpg" alt=""><div class="cap"><small style="color:var(--champ-claro)">Quién es Luz</small><p>Por qué elegí rehabilitación oral</p></div></div>
-      <div class="tile tile--porcelana"><div class="diente"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente"/></svg></div><small>Guía</small><p>Qué pasa cuando falta una muela</p></div>
+      <div class="tile tile--porcelana"><div class="diente"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg></div><small>Guía</small><p>Qué pasa cuando falta una muela</p></div>
       <div class="tile tile--porcelana"><span class="vs">Sí / No</span><small>Carrusel</small><p>Hábitos que gastan tu esmalte</p></div>
       <div class="tile tile--laguna"><span class="destello"></span><small>Mito</small><p>"Si no duele, está todo bien."</p></div>
       <div class="tile tile--foto"><img src="img/dra-luz-maciel.jpg" alt="" style="object-position:70% 30%"><div class="cap"><small style="color:var(--champ-claro)">Reel</small><p>Te explico tu radiografía</p></div></div>
@@ -737,7 +738,7 @@ svg.ic{display:inline-block;vertical-align:middle}
   <div class="slide lz"><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
       <div class="col" style="gap:1.2cqw"><p class="ceja">Banco de ganchos · los primeros segundos</p><h2 class="t-l">Ocho maneras de empezar <em>que frenan el dedo.</em></h2></div>
-      <p class="txt">Cada gancho va contra algo que la gente da por hecho, se entiende en un segundo y habla de algo que cualquiera hace todos los días. Ninguno arranca con "hola, soy". Los tres destacados ya tienen guion.</p>
+      <p class="txt">Cada gancho va contra algo que la gente da por hecho, se entiende en un segundo y habla de algo que cualquiera hace todos los días. Todos se graban sola, con el celular. Los tres destacados ya tienen guion.</p>
     </div>
     <div class="ganchos">
       <div class="gancho gancho--top"><p>"Puedo saber si tomás tereré solo mirándote los dientes."</p><span>Curiosidad · guion 1</span></div>
@@ -747,7 +748,7 @@ svg.ic{display:inline-block;vertical-align:middle}
       <div class="gancho"><p>"El dentista más caro es el que no fuiste a ver a tiempo."</p><span>Contracorriente</span></div>
       <div class="gancho"><p>"Tres cosas que hacés todos los días y que una dentista nunca haría."</p><span>Top</span></div>
       <div class="gancho"><p>"Blanqueamiento de farmacia o de consultorio: cuál gasta tu esmalte."</p><span>Comparación</span></div>
-      <div class="gancho"><p>"Le pregunté a mi mamá por qué le tiene miedo al dentista."</p><span>Entrevista</span></div>
+      <div class="gancho"><p>"Lo que pienso cuando me decís: me cepillo tres veces por día."</p><span>Humor · POV</span></div>
     </div>
   </div><span class="num"></span></div>
 </section>
@@ -758,7 +759,7 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="col" style="gap:1.1cqw">
       <p class="ceja">Guion 1 · cuidado de todos los días</p>
       <h2 class="t-m">"Puedo saber si tomás tereré <em>solo mirándote los dientes."</em></h2>
-      <dl class="ficha"><div><dt>Formato A</dt><dd>Reel a cámara en el consultorio, 25 a 30 s</dd></div><div><dt>Formato B</dt><dd>POV: "tu dentista ve tus dientes y ya sabe qué tomás". Luz adivina tereré, café o vino</dd></div><div><dt>Necesita</dt><dd>Una guampa con bombilla y el kit de limpieza a la vista</dd></div><div><dt>Caption</dt><dd>No hace falta dejar el tereré. Hace falta saber esto.</dd></div></dl>
+      <dl class="ficha"><div><dt>Formato A</dt><dd>Reel a cámara en el consultorio, 25 a 30 s</dd></div><div><dt>Formato B</dt><dd>POV: "tu dentista ve tus dientes y ya sabe qué tomás". Luz adivina tereré, café o vino</dd></div><div><dt>Necesita</dt><dd>Celular en trípode, una guampa con bombilla y el kit de limpieza a la vista</dd></div><div><dt>Caption</dt><dd>No hace falta dejar el tereré. Hace falta saber esto.</dd></div></dl>
     </div>
     <div class="tabla-wrap"><table class="tomas">
       <thead><tr><th scope="col">Paso</th><th scope="col">En pantalla</th><th scope="col">Luz dice</th><th scope="col">Toma</th></tr></thead>
@@ -779,7 +780,7 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="col" style="gap:1.1cqw">
       <p class="ceja">Guion 2 · rehabilitación oral</p>
       <h2 class="t-m">"Una muela que falta <em>mueve a todas las demás."</em></h2>
-      <dl class="ficha"><div><dt>Formato A</dt><dd>Reel a cámara con un modelo de dientes, 30 a 35 s</dd></div><div><dt>Formato B</dt><dd>Carrusel: "Qué pasa en tu boca cuando falta una muela, año por año"</dd></div><div><dt>Necesita</dt><dd>Un modelo de arcada (tipodonto) al que se le pueda sacar una pieza</dd></div><div><dt>Caption</dt><dd>Que no se vea no quiere decir que no esté pasando.</dd></div></dl>
+      <dl class="ficha"><div><dt>Formato A</dt><dd>Reel a cámara con un modelo de dientes, 30 a 35 s</dd></div><div><dt>Formato B</dt><dd>Carrusel: "Qué pasa en tu boca cuando falta una muela, año por año"</dd></div><div><dt>Necesita</dt><dd>Celular en trípode y un modelo de arcada (tipodonto) al que se le pueda sacar una pieza</dd></div><div><dt>Caption</dt><dd>Que no se vea no quiere decir que no esté pasando.</dd></div></dl>
     </div>
     <div class="tabla-wrap"><table class="tomas">
       <thead><tr><th scope="col">Paso</th><th scope="col">En pantalla</th><th scope="col">Luz dice</th><th scope="col">Toma</th></tr></thead>
@@ -800,16 +801,16 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="col" style="gap:1.1cqw">
       <p class="ceja">Guion 3 · mitos y verdades</p>
       <h2 class="t-m">"Cepillarte después de cada comida <em>puede estar arruinando tu sonrisa."</em></h2>
-      <dl class="ficha"><div><dt>Formato A</dt><dd>Reel en una cocina o comedor: Luz frena a alguien que va al baño con el cepillo, 25 a 30 s</dd></div><div><dt>Formato B</dt><dd>Carrusel "Esto sí, esto no": cinco hábitos que cuidan o gastan el esmalte</dd></div><div><dt>Necesita</dt><dd>Un vaso de jugo de naranja, una gaseosa, un cepillo y un cronómetro en pantalla</dd></div><div><dt>Caption</dt><dd>Sí, leíste bien. El cepillo no siempre va primero.</dd></div></dl>
+      <dl class="ficha"><div><dt>Formato A</dt><dd>Reel a cámara en la cocina o el comedor, grabado sola con trípode, 25 a 30 s</dd></div><div><dt>Formato B</dt><dd>Carrusel "Esto sí, esto no": cinco hábitos que cuidan o gastan el esmalte</dd></div><div><dt>Necesita</dt><dd>Celular en trípode, un vaso de jugo de naranja, una gaseosa y un cepillo</dd></div><div><dt>Caption</dt><dd>Sí, leíste bien. El cepillo no siempre va primero.</dd></div></dl>
     </div>
     <div class="tabla-wrap"><table class="tomas">
       <thead><tr><th scope="col">Paso</th><th scope="col">En pantalla</th><th scope="col">Luz dice</th><th scope="col">Toma</th></tr></thead>
       <tbody>
-        <tr class="clave"><td>Gancho</td><td>"¡Pará!"</td><td>Cepillarte después de cada comida puede estar arruinando tu sonrisa.</td><td>Alguien termina de comer y sale con el cepillo; Luz se lo saca de la mano y mira a cámara.</td></tr>
+        <tr class="clave"><td>Gancho</td><td>"¡Pará!"</td><td>Cepillarte después de cada comida puede estar arruinando tu sonrisa.</td><td>Luz, con el cepillo listo y la pasta puesta, frena en seco y mira a cámara.</td></tr>
         <tr><td>Contexto</td><td>"Después de algo ácido"</td><td>Sí, ya sé, toda la vida nos dijeron lo contrario. Pero si comiste o tomaste algo ácido, como jugo de naranja, gaseosa o vino, cepillarte enseguida le hace daño a tu esmalte.</td><td>Jugo y gaseosa en primer plano.</td></tr>
-        <tr><td>Enseñanza</td><td>"Agua ahora · cepillo después"</td><td>El ácido ablanda el esmalte por un rato. Si cepillás justo ahí, lo vas gastando de a poco. Primero enjuagate con agua y esperá entre media hora y una hora para cepillarte.</td><td>Cronómetro en pantalla; la persona se enjuaga con agua.</td></tr>
+        <tr><td>Enseñanza</td><td>"Agua ahora · cepillo después"</td><td>El ácido ablanda el esmalte por un rato. Si cepillás justo ahí, lo vas gastando de a poco. Primero enjuagate con agua y esperá entre media hora y una hora para cepillarte.</td><td>Cronómetro en pantalla (se agrega en la edición); Luz se enjuaga con agua.</td></tr>
         <tr class="clave"><td>Puente</td><td>"El esmalte no vuelve"</td><td>El esmalte gastado no vuelve a crecer. Por eso en la consulta te explico estos detalles antes de que haga falta reparar.</td><td>Corte al consultorio, Luz con el uniforme.</td></tr>
-        <tr><td>Pedido</td><td>"Comentá SONRISA"</td><td>Comentá SONRISA y te mando el autochequeo de dos minutos para saber cómo está tu sonrisa.</td><td>Le devuelve el cepillo: "ahora sí".</td></tr>
+        <tr><td>Pedido</td><td>"Comentá SONRISA"</td><td>Comentá SONRISA y te mando el autochequeo de dos minutos para saber cómo está tu sonrisa.</td><td>Mira el cronómetro y levanta el cepillo: "ahora sí".</td></tr>
       </tbody>
     </table></div>
   </div><span class="num"></span></div>
@@ -829,8 +830,8 @@ svg.ic{display:inline-block;vertical-align:middle}
       <div class="dia" style="--c:#EBC9C6"><b>Lo que pega</b><p>Se repite</p><small>Si un video funciona, se vuelve a contar en otro formato y se sigue con el mismo tema.</small></div>
     </div>
     <div class="resumen">
-      <div><b>12</b><p class="chico">piezas al mes en el plan recomendado</p></div>
-      <div><b>1</b><p class="chico">mañana de grabación al mes, en el consultorio</p></div>
+      <div><b>12</b><p class="chico">piezas al mes, en todos los planes</p></div>
+      <div><b>2 h</b><p class="chico">por semana para grabarte, con el celular y un trípode</p></div>
       <div><b>SONRISA</b><p class="chico">una sola palabra clave, que se responde sola</p></div>
     </div>
   </div><span class="num"></span></div>
@@ -840,20 +841,20 @@ svg.ic{display:inline-block;vertical-align:middle}
 <section class="frame" id="b10b" data-id="b10b" data-titulo="Qué pasa cuando alguien comenta SONRISA" data-marca="lz">
   <div class="slide lz"><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
-      <div class="col" style="gap:1.2cqw"><p class="ceja">La palabra clave</p><h2 class="t-l">Alguien comenta SONRISA. <em>Esto pasa solo, a cualquier hora.</em></h2></div>
-      <p class="txt">El pedido de cada video es siempre el mismo: comentar una palabra a cambio de algo útil. No hay que estar mirando el celular: la respuesta sale sola y vos solo atendés a quien ya te escribe por WhatsApp con ganas de un turno.</p>
+      <div class="col" style="gap:1.2cqw"><p class="ceja">La palabra clave</p><h2 class="t-l">Alguien comenta SONRISA. <em>Así llega hasta tu WhatsApp.</em></h2></div>
+      <p class="txt">El pedido de cada video es siempre el mismo: comentar una palabra a cambio de algo útil. Al final del camino, vos solo atendés a quien ya te escribe por WhatsApp con ganas de un turno.</p>
     </div>
     <div class="flujo">
       <div class="paso"><p>Comenta SONRISA</p><small>En cualquier reel o carrusel. Comentar también le dice a Instagram que la publicación interesa.</small></div>
-      <div class="paso"><p>Recibe un mensaje privado</p><small>En segundos le llega el link y, en el comentario, una respuesta: "¡Te lo mandé por mensaje!".</small></div>
+      <div class="paso"><p>Recibe un mensaje privado</p><small>Le llega el link a la página y, en el comentario, una respuesta: "¡Te lo mandé por mensaje!".</small></div>
       <div class="paso paso--clave"><p>Hace el autochequeo</p><small>Ocho preguntas de sí o no, desde el celular, sin descargar nada.</small></div>
       <div class="paso"><p>Ve su resultado</p><small>Con un consejo por cada cosa que marcó: encías, sensibilidad, piezas que faltan, prótesis.</small></div>
       <div class="paso"><p>Te escribe por WhatsApp</p><small>Un botón le abre tu chat con el mensaje ya escrito y su resultado. Vos solo das el turno.</small></div>
     </div>
     <div class="claves">
       <div><p class="t-s">Por qué una sola palabra</p><p class="chico">Es más fácil de recordar para tus seguidores y para vos. Si un tema pega mucho, sumamos una segunda palabra con su propio regalo, por ejemplo BLANCO con una guía de blanqueamiento.</p></div>
-      <div><p class="t-s">Con qué se responde</p><p class="chico">Con ManyChat, una herramienta oficial conectada a tu Instagram. La configuramos nosotros. Para empezar alcanza el plan gratis; si la cuenta crece mucho, el plan pago se cotiza aparte.</p></div>
-      <div><p class="t-s">Cómo sabemos quién escribió</p><p class="chico">Cada persona que comenta queda guardada con su nombre y la publicación de la que vino. Cada mes vemos cuántos comentaron, cuántos hicieron el autochequeo y cuántos pidieron turno.</p></div>
+      <div><p class="t-s">Con qué se responde</p><p class="chico">Al principio, a mano: Instagram tiene respuestas rápidas gratis, y con una palabra se manda el mensaje entero. Cuando los comentarios crezcan, lo hace solo ManyChat, por unos 17 USD al mes que se pagan aparte.</p></div>
+      <div><p class="t-s">Cómo sabemos quién escribió</p><p class="chico">Cada mes contamos cuántos comentaron SONRISA y en qué publicación, y cuántos te escribieron por WhatsApp con su resultado. Así sabemos qué tema trae pacientes.</p></div>
     </div>
   </div><span class="num"></span></div>
 </section>
@@ -864,13 +865,13 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="col" style="gap:1.2cqw">
       <p class="ceja">Lo que reciben</p>
       <h2 class="t-l">Un autochequeo de sonrisa <em>de dos minutos.</em></h2>
-      <p class="txt">Una guía en PDF se descarga y se olvida. El autochequeo se responde, le habla a cada persona de su caso y termina en tu WhatsApp con el resultado escrito. Así, cuando te escriben, ya sabés por qué consultan.</p>
+      <p class="txt">No es un PDF: es una página web corta, con tu marca. La persona toca el link que le llega por mensaje, responde desde el celular y al final un botón la lleva a tu WhatsApp con el resultado ya escrito. Así, cuando te escriben, ya sabés por qué consultan.</p>
       <ul class="lista-lz">
         <li><span><b>Ocho preguntas</b> sobre encías, sensibilidad, piezas que faltan, prótesis, bruxismo, tereré y café, controles y fotos.</span></li>
         <li><span><b>Un resultado claro:</b> "en buen camino", "algunas cosas para cuidar" o "vale la pena revisarlo en consulta".</span></li>
         <li><span><b>Con tu marca y tu voz,</b> y con la aclaración de que no reemplaza una consulta.</span></li>
       </ul>
-      <a class="btn-lz" href="https://cristoferchica.github.io/marca-personal/luz/autochequeo/" target="_blank" rel="noopener">Probar el autochequeo</a>
+      <a class="btn-lz" href="https://cristoferchica.github.io/marca-personal/luz/autochequeo/" target="_blank" rel="noopener">Abrir la página del autochequeo</a>
     </div>
     <div class="cel" aria-hidden="true"><div class="cel__p">
       <span class="logo-lz"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#diente-corazon"/></svg><span class="nombre">Dra. Luz Maciel</span><span class="esp">Odontología</span><span class="regla"><span class="destello"></span></span></span>
@@ -891,7 +892,7 @@ svg.ic{display:inline-block;vertical-align:middle}
       <h2 class="t-l">Siete meses para pasar de dentista <em>a referente.</em></h2>
     </div>
     <div class="meses">
-      <div class="mes mes--ahora"><p class="mes__n">Diciembre</p><p class="mes__t">Puesta a punto</p><ul><li>Bio, foto y destacados</li><li>Plantillas con la marca</li><li>Primera grabación</li><li>30 ideas filtradas</li></ul><p class="meta">Meta: perfil listo y 4 piezas grabadas</p></div>
+      <div class="mes mes--ahora"><p class="mes__n">Diciembre</p><p class="mes__t">Puesta a punto</p><ul><li>Bio, foto y destacados</li><li>Plantillas con la marca</li><li>Primera tanda grabada por vos</li><li>30 ideas filtradas</li></ul><p class="meta">Meta: perfil listo y 4 piezas grabadas</p></div>
       <div class="mes"><p class="mes__n">Enero</p><p class="mes__t">Dar la cara</p><ul><li>Quién es Luz y por qué rehabilitación</li><li>Mitos más comunes</li><li>Blanqueamiento antes de las vacaciones</li></ul><p class="meta">Meta: reels al 40% de tus seguidores</p></div>
       <div class="mes"><p class="mes__n">Febrero</p><p class="mes__t">Hábitos y vuelta a clases</p><ul><li>Control de los chicos antes de clases</li><li>10 ideas en 2 formatos</li><li>Se diseña la web</li></ul><p class="meta">Meta: <span class="ph">[N]</span> autochequeos completos</p></div>
       <div class="mes mes--web"><span class="etq-web"><span class="destello"></span>Web</span><p class="mes__n">Marzo</p><p class="mes__t">Especialista</p><ul><li>Lanzamiento de la web</li><li>Casos de rehabilitación con permiso</li><li>Lo que pegó, en 3 formatos</li></ul><p class="meta">Meta: <span class="ph">[N]</span> turnos desde redes</p></div>
@@ -933,39 +934,38 @@ svg.ic{display:inline-block;vertical-align:middle}
 <section class="frame" id="b13" data-id="b13" data-titulo="Planes" data-marca="lz">
   <div class="slide lz"><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
-      <div class="col" style="gap:1.2cqw"><p class="ceja">Planes</p><h2 class="t-l">Tres formas de arrancar. <em>Vos elegís el ritmo.</em></h2></div>
-      <p class="txt">Todos incluyen ideas, guiones, edición y diseño con tu marca, la grabación en el consultorio y SONRISA con el autochequeo funcionando. Cambia cuánto publicamos y cuánto te acompañamos.</p>
+      <div class="col" style="gap:1.2cqw"><p class="ceja">Planes</p><h2 class="t-l">Tres formas de arrancar. <em>Vos elegís cuánto hacemos.</em></h2></div>
+      <p class="txt">En todos, nosotros pensamos las ideas, escribimos los guiones y diseñamos; vos grabás con el celular cuando te queda cómodo. Cambia cuánto del resto hacemos por vos.</p>
     </div>
     <div class="planes">
       <div class="plan">
-        <p class="plan__n">Plan 1</p><p class="plan__t">Arranque</p>
-        <p class="plan__p">490.000 Gs<small>al mes</small></p>
+        <p class="plan__n">Plan 1</p><p class="plan__t">Guion</p>
+        <p class="plan__p">475.000 Gs<small>al mes</small></p>
         <ul>
-          <li><b>8 piezas al mes:</b> 1 reel y 1 carrusel por semana</li>
-          <li>1 mañana de grabación al mes</li>
-          <li>Perfil, foto y destacados renovados</li>
-          <li>SONRISA y el autochequeo configurados</li>
+          <li><b>Calendario del mes:</b> 8 guiones de reels y 4 carruseles</li>
+          <li>Carruseles diseñados con tu marca</li>
+          <li>Plantillas para editar tus reels en el celular</li>
+          <li>Perfil, destacados y SONRISA con el autochequeo</li>
         </ul>
       </div>
       <div class="plan plan--top">
         <span class="plan__etq">Recomendado</span>
         <p class="plan__n">Plan 2</p><p class="plan__t">Constancia</p>
-        <p class="plan__p">690.000 Gs<small>al mes</small></p>
+        <p class="plan__p">675.000 Gs<small>al mes</small></p>
         <ul>
-          <li><b>12 piezas al mes:</b> 2 reels y 1 carrusel por semana</li>
-          <li>Todo lo del plan Arranque</li>
-          <li>Ideas de historias para cada semana</li>
+          <li>Todo lo del plan Guion</li>
+          <li><b>Editamos tus 8 reels:</b> grabás, nos mandás los videos y te los devolvemos listos</li>
+          <li>Publicación programada e ideas de historias</li>
           <li>Lo que pega, rehecho en otro formato</li>
           <li>Reunión mensual con los números</li>
         </ul>
       </div>
       <div class="plan">
         <p class="plan__n">Plan 3</p><p class="plan__t">Referente</p>
-        <p class="plan__p">950.000 Gs<small>al mes</small></p>
+        <p class="plan__p">875.000 Gs<small>al mes</small></p>
         <ul>
-          <li><b>16 piezas al mes:</b> 3 reels y 1 carrusel por semana</li>
           <li>Todo lo del plan Constancia</li>
-          <li>2 mañanas de grabación al mes</li>
+          <li><b>1 grabación al mes en el consultorio,</b> para casos y piezas más elaboradas</li>
           <li>Respuesta de comentarios y mensajes de Instagram</li>
           <li>Perfil de Google con reseñas</li>
         </ul>
@@ -974,7 +974,7 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="planes-nota">
       <p><b>Mínimo 3 meses:</b> es lo que tarda en verse qué temas funcionan.</p>
       <p><b>La web</b> se cotiza aparte, en febrero.</p>
-      <p><b>La pauta</b> en Instagram, si se suma, se paga aparte.</p>
+      <p><b>La pauta</b> en Instagram y ManyChat, si se suman, se pagan aparte.</p>
     </div>
   </div><span class="num"></span></div>
 </section>
@@ -988,7 +988,7 @@ svg.ic{display:inline-block;vertical-align:middle}
       <ol class="lista-pasos">
         <li><span>Elegís el plan que mejor te queda.</span></li>
         <li><span>Conectamos tu Instagram y dejamos andando SONRISA con el autochequeo.</span></li>
-        <li><span>Primera mañana de grabación en el consultorio: <span class="ph" style="color:var(--tinta-l)">[fecha]</span>.</span></li>
+        <li><span>Te mandamos los primeros guiones y una guía corta para grabarte con el celular.</span></li>
         <li><span>Perfil renovado y primeras publicaciones antes de fin de año.</span></li>
       </ol>
     </div>
