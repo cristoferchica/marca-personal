@@ -413,6 +413,13 @@ svg.ic{display:inline-block;vertical-align:middle}
 .presentando .salir{display:block;position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));z-index:80}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+/* Formato fijo 16:9 en cualquier pantalla: la lámina se diseña a 1280px y se escala */
+.frame.fijo,.presentando .frame.actual.fijo{width:1280px;max-width:none}
+.gira{display:none}
+@media (orientation:portrait){ .presentando .gira{display:flex;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font:500 14px/1.2 var(--f-av-txt);white-space:nowrap;pointer-events:none} }
+.gira svg{width:20px;height:20px;flex:none}
+@media (max-height:520px){ .presentando .salir{top:8px;right:8px;padding:6px 12px;font-size:12px;opacity:.55} }
 /* Logo en uso */
 .logo-usos{display:grid;grid-template-columns:1fr 1fr;gap:1cqw;width:100%}
 .uso{position:relative;border-radius:1.2cqw;display:grid;place-items:center;padding:2.2cqw 1.4cqw 3.2cqw;min-height:12cqw}
@@ -1007,6 +1014,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 </main>
 
 <button class="boton salir" type="button" id="salir">Salir · Esc</button>
+<div class="gira" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M20 9a8 8 0 0 1 0 6M18.5 13.5 20 15l1.5-1.5"/></svg>Girá el celular para verla completa</div>
 
 <script>
 (function(){
@@ -1070,12 +1078,26 @@ svg.ic{display:inline-block;vertical-align:middle}
   });
 
   var actual=0;
-  function mostrar(i){actual=Math.max(0,Math.min(frames.length-1,i)); frames.forEach(function(f){f.classList.remove('actual');}); frames[actual].classList.add('actual');}
+  function mostrar(i){actual=Math.max(0,Math.min(frames.length-1,i)); frames.forEach(function(f){f.classList.remove('actual');}); frames[actual].classList.add('actual'); escalar();}
+  var BASE=1280;
+  function escalar(){
+    var pres=document.body.classList.contains('presentando');
+    var deck=document.getElementById('deck'), cs=getComputedStyle(deck);
+    var disp=deck.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+    var vw=window.innerWidth, vh=window.innerHeight;
+    frames.forEach(function(f){
+      var ancho=pres?Math.min(vw,vh*16/9):disp;
+      if(pres||ancho<BASE){f.classList.add('fijo');f.style.zoom=(ancho/BASE).toFixed(4);}
+      else{f.classList.remove('fijo');f.style.zoom='';}
+    });
+  }
+  window.addEventListener('resize',escalar); window.addEventListener('orientationchange',function(){setTimeout(escalar,250);}); escalar();
   document.getElementById('presentar').addEventListener('click',function(){
     document.body.classList.add('presentando'); mostrar(0);
-    var el=document.documentElement; if(el.requestFullscreen){el.requestFullscreen().catch(function(){});}
+    var el=document.documentElement, fs=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(fs){try{var pr=fs.call(el); if(pr&&pr.then){pr.then(function(){ if(screen.orientation&&screen.orientation.lock){screen.orientation.lock('landscape').catch(function(){});} escalar(); }).catch(function(){});}}catch(e){}}
   });
-  function salir(){document.body.classList.remove('presentando'); if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(function(){});}}
+  function salir(){document.body.classList.remove('presentando'); if(screen.orientation&&screen.orientation.unlock){try{screen.orientation.unlock();}catch(e){}} if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(function(){});} escalar();}
   document.getElementById('salir').addEventListener('click',salir);
   document.addEventListener('keydown',function(e){
     if(!document.body.classList.contains('presentando')) return;
@@ -1087,7 +1109,7 @@ svg.ic{display:inline-block;vertical-align:middle}
     if(!document.body.classList.contains('presentando')) return;
     mostrar(e.clientX>window.innerWidth/2?actual+1:actual-1);
   });
-  document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement&&document.body.classList.contains('presentando')){document.body.classList.remove('presentando');} });
+  document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement&&document.body.classList.contains('presentando')){document.body.classList.remove('presentando');} escalar(); });
 })();
 </script>
 <script>
