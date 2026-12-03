@@ -104,7 +104,8 @@ svg.ic{display:inline-block;vertical-align:middle}
 .av-marca{position:absolute;top:2.6cqw;right:3.4cqw;font-size:max(13px,1.45cqw);z-index:1}
 .cruce{display:grid!important;justify-items:center;gap:.9cqw!important}
 .cruce .av-logo{font-size:max(40px,6.2cqw)}
-.cruce .para{font:400 max(12px,1.05cqw)/1 var(--f-av-dato);letter-spacing:.14em;text-transform:uppercase;color:#DCE3FF;display:flex;align-items:center;gap:.8em}
+.cruce .para{display:flex;align-items:center;gap:.6em;color:#fff}
+.cruce .para .x{font:300 max(16px,1.6cqw)/1 var(--f-av-logo);opacity:.75}
 .cruce .para .firma{font-size:max(24px,2.4cqw);letter-spacing:0;text-transform:none}
 .av-portada .pad{place-content:center;justify-items:center;text-align:center;gap:2cqw}
 .av-portada .t-xl{max-width:15ch}
@@ -487,11 +488,31 @@ svg.ic{display:inline-block;vertical-align:middle}
   .cel{width:min(100%,240px)}
   .plan__etq{right:12px}
 }
+
+/* Recursos del brand book de alavista */
+.bh{position:absolute;left:50%;bottom:0;width:120%;height:100%;transform:translateX(-50%);pointer-events:none}
+.bh svg{width:100%;height:100%;display:block}
+.bh rect,.reflector line{animation:titila var(--d,3s) ease-in-out var(--r,0s) infinite alternate}
+@keyframes titila{from{opacity:var(--o1,.2)}to{opacity:var(--o2,.7)}}
+.brillo-av{position:absolute;left:50%;bottom:-20%;width:90%;height:70%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 60% at 50% 100%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%);pointer-events:none;animation:brillar 5s ease-in-out infinite alternate}
+@keyframes brillar{from{opacity:.75}to{opacity:1}}
+.foco-izq{position:absolute;inset:0;pointer-events:none;clip-path:polygon(0 0,57.5% 0,42.5% 100%,0 100%)}
+.reflector{position:absolute;top:0;bottom:0;left:-3%;width:56%;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.2) 0,#000 22%);mask-image:linear-gradient(to bottom,rgba(0,0,0,.2) 0,#000 22%)}
+.reflector svg{width:100%;height:100%;display:block}
+.reflector .cono{transform-origin:600px -40px;transform-box:view-box;animation:barreFoco 11s ease-in-out infinite}
+@keyframes barreFoco{0%,100%{transform:rotate(-2.4deg)}50%{transform:rotate(2.4deg)}}
+.reflector .lente{position:absolute;left:50%;top:-8cqw;width:18cqw;height:11cqw;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.8),rgba(255,255,255,.22) 35%,rgba(255,255,255,0) 70%);animation:late 4.2s ease-in-out infinite}
+@keyframes late{0%,100%{opacity:.8}45%{opacity:1}60%{opacity:.7}}
+.reflector .piso{position:absolute;left:50%;bottom:4%;width:70%;height:22%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.34),rgba(255,255,255,0) 68%);animation:piso 11s ease-in-out infinite}
+@keyframes piso{0%,100%{transform:translateX(calc(-50% - 2.5cqw))}50%{transform:translateX(calc(-50% + 2.5cqw))}}
+.transicion .pad{z-index:1}
+@container frame (max-width:720px){ .foco-izq{clip-path:inset(0 0 50% 0)} .reflector{left:0;width:100%;height:50%;bottom:auto} }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="diente" viewBox="0 0 100 100"><path d="M30 18C19 18 13 29 15 41C17 53 22 60 24 73C26 85 29 92 33.5 92C38 92 39 80 42 70C44 63.5 46 61.5 50 61.5C54 61.5 56 63.5 58 70C61 80 62 92 66.5 92C71 92 74 85 76 73C78 60 83 53 85 41C87 29 81 18 70 18C62 18 58 24 50 24C42 24 38 18 30 18Z"/></symbol>
+    <linearGradient id="gRayoB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <symbol id="diente-corazon" viewBox="30 40 790 790"><path stroke-width="14" d="M378 182C345 122 285 66 205 68C118 72 52 145 57 228C62 312 100 392 160 478C210 550 262 615 312 712"/><path stroke-width="7" d="M362 160C328 118 272 96 214 100C148 106 108 160 104 222C100 300 128 390 186 486C228 556 262 600 292 650"/><path stroke-width="11" d="M272 222C318 242 370 238 412 222C482 196 562 140 652 118"/><path stroke-width="24" d="M698 132C762 168 788 252 766 344C740 452 642 560 562 660C530 702 508 756 498 800"/><path stroke-width="17" d="M318 734C320 640 352 540 402 526C448 516 476 604 490 704C494 744 496 782 498 800"/></symbol>
     <symbol id="i-lupa" viewBox="0 0 100 100"><circle cx="44" cy="44" r="26"/><path d="M63 63l20 20"/></symbol>
     <symbol id="i-pin" viewBox="0 0 100 100"><path d="M50 88S22 60 22 40a28 28 0 0 1 56 0c0 20-28 48-28 48z"/><circle cx="50" cy="40" r="9"/></symbol>
@@ -521,8 +542,8 @@ svg.ic{display:inline-block;vertical-align:middle}
 
 <!-- A1 Portada -->
 <section class="frame" id="a01" data-id="a01" data-titulo="Portada" data-marca="av">
-  <div class="slide av azul av-portada"><div class="haz"></div><div class="pad">
-    <div class="cruce"><span class="av-logo"><span>ala</span><b>vista</b></span><span class="para">para la <span class="firma">Dra. Luz Maciel</span></span></div>
+  <div class="slide av azul av-portada"><div class="brillo-av"></div><div class="bh" aria-hidden="true"><svg data-rayos="170" viewBox="0 0 1200 700" preserveAspectRatio="none"></svg></div><div class="pad">
+    <div class="cruce"><span class="av-logo"><span>ala</span><b>vista</b></span><span class="para"><span class="x">×</span><span class="firma">Dra. Luz Maciel</span></span></div>
     <h1 class="t-xl">De buena odontóloga a <em>la que todos recomiendan.</em></h1>
     <p class="txt" style="max-width:48ch">Propuesta de marca personal y contenidos · diciembre 2026 a junio 2027</p>
   </div><span class="num"></span></div>
@@ -567,7 +588,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 
 <!-- Transición -->
 <section class="frame" id="a04" data-id="a04" data-titulo="Ahora, Luz" data-marca="av">
-  <div class="slide transicion"><div class="haz haz--izq"></div><div class="pad">
+  <div class="slide transicion"><div class="foco-izq" aria-hidden="true"><div class="reflector"><svg viewBox="0 0 1200 675" preserveAspectRatio="xMidYMin slice"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="gConoB" cx="600" cy="-40" r="800" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><g class="cono"><polygon points="600,-40 250,720 950,720" fill="url(#gConoB)"/><g id="rayosB" stroke="url(#gB)" stroke-linecap="round"></g></g></svg><div class="lente"></div><div class="piso"></div></div></div><div class="pad">
     <div class="izq"><span class="av-logo av-logo--blanco" style="font-size:max(18px,2cqw);color:#fff"><span>ala</span><b>vista</b></span><p class="t-l">Hasta acá, nosotros.</p><p class="chico">Quiénes somos y cómo trabajamos.</p></div>
     <div class="der"><span class="logo-lz logo-lz--claro" style="font-size:max(20px,2.4cqw)"><span class="nombre">Dra. Luz Maciel</span></span><p class="t-lz">Desde acá, tu marca.</p><p class="chico">Identidad, contenidos y el plan para volverte referente.</p></div>
   </div><span class="num" style="color:#F3DCE0"></span></div>
@@ -1059,6 +1080,26 @@ svg.ic{display:inline-block;vertical-align:middle}
     mostrar(e.clientX>window.innerWidth/2?actual+1:actual-1);
   });
   document.addEventListener('fullscreenchange',function(){ if(!document.fullscreenElement&&document.body.classList.contains('presentando')){document.body.classList.remove('presentando');} });
+})();
+</script>
+<script>
+(function(){
+  var semilla = 7; function azar(){ semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; }
+  document.querySelectorAll('svg[data-rayos]').forEach(function(svg){
+    var n = +svg.dataset.rayos, vb = svg.getAttribute('viewBox').split(' ').map(Number), W = vb[2], H = vb[3], r = '';
+    for (var i = 0; i < n; i++) {
+      var u = azar(), x = W / 2 + (u - .5) * W * (0.25 + azar() * .75), d = Math.abs(x - W / 2) / (W / 2);
+      var alto = H * (1 - d * .85) * (.55 + azar() * .45), ancho = [1, 1.5, 2, 3, 4][Math.floor(azar() * 5)] * W / 1200;
+      var o1 = .06 + azar() * .2, o2 = o1 + .15 + azar() * .35;
+      r += '<rect x="' + x.toFixed(1) + '" y="' + (H - alto).toFixed(1) + '" width="' + ancho.toFixed(2) + '" height="' + alto.toFixed(1) + '" fill="url(#gRayoB)" style="--o1:' + o1.toFixed(2) + ';--o2:' + o2.toFixed(2) + ';--d:' + (1.6 + azar() * 3).toFixed(2) + 's;--r:-' + (azar() * 4).toFixed(2) + 's" opacity="' + o2.toFixed(2) + '"/>';
+    }
+    svg.innerHTML = r;
+  });
+  var gB = document.getElementById('rayosB');
+  if (gB) { var r = '';
+    for (var k = 0; k < 46; k++) { var t = k / 45, x2 = 220 + t * 760 + (azar() - .5) * 18, o = .1 + azar() * .4 * (1 - Math.abs(t - .5));
+      r += '<line x1="600" y1="-40" x2="' + x2.toFixed(1) + '" y2="720" stroke-width="' + (1 + azar() * 4).toFixed(1) + '" style="--o1:' + (o * .45).toFixed(2) + ';--o2:' + o.toFixed(2) + ';--d:' + (1.8 + azar() * 2.6).toFixed(2) + 's;--r:-' + (azar() * 4).toFixed(2) + 's" opacity="' + o.toFixed(2) + '"/>'; }
+    gB.innerHTML = r; }
 })();
 </script>
 
