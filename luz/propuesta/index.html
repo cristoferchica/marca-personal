@@ -93,10 +93,19 @@ svg.ic{display:inline-block;vertical-align:middle}
 .av-logo span{font-weight:300}
 .av-logo b{font-weight:800;color:var(--azul)}
 .azul .av-logo b,.av-logo--blanco b{color:#fff}
-.haz{position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(ellipse 30% 65% at 50% 112%,rgba(255,255,255,.62),rgba(255,255,255,0) 70%),
-  repeating-conic-gradient(from -38deg at 50% 118%,rgba(255,255,255,.10) 0 .7deg,rgba(255,255,255,0) .7deg 4.2deg);
-  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%)}
+.haz{position:absolute;inset:-8% -6% 0;pointer-events:none;--hx:50%;--hc:255,255,255;--ha:.62;--hr:.10;background:
+  radial-gradient(ellipse 30% 65% at var(--hx) 112%,rgba(var(--hc),var(--ha)),rgba(var(--hc),0) 70%),
+  repeating-conic-gradient(from -38deg at var(--hx) 118%,rgba(var(--hc),var(--hr)) 0 .7deg,rgba(var(--hc),0) .7deg 4.2deg);
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);transform-origin:var(--hx) 118%}
+.haz--papel{--hc:31,59,255;--ha:.16;--hr:.05;--hx:78%}
+.haz--izq{--hx:24%}
+@keyframes barre{0%{transform:rotate(-2.4deg);opacity:.85}50%{opacity:1}100%{transform:rotate(2.4deg);opacity:.85}}
+@media (prefers-reduced-motion:no-preference){.haz{animation:barre 7s ease-in-out infinite alternate}}
+.av-marca{position:absolute;top:2.6cqw;right:3.4cqw;font-size:max(13px,1.45cqw);z-index:1}
+.cruce{display:grid!important;justify-items:center;gap:.9cqw!important}
+.cruce .av-logo{font-size:max(40px,6.2cqw)}
+.cruce .para{font:400 max(12px,1.05cqw)/1 var(--f-av-dato);letter-spacing:.14em;text-transform:uppercase;color:#DCE3FF;display:flex;align-items:center;gap:.8em}
+.cruce .para .firma{font-size:max(24px,2.4cqw);letter-spacing:0;text-transform:none}
 .av-portada .pad{place-content:center;justify-items:center;text-align:center;gap:2cqw}
 .av-portada .t-xl{max-width:15ch}
 .cruce{display:flex;align-items:center;gap:1.4cqw;font-size:max(20px,2.6cqw)}
@@ -503,8 +512,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 </header>
 
 <section class="intro" aria-label="Cómo leer esta presentación">
-  <p><b>Primera parte, con la marca alavista:</b> quiénes somos y cómo trabajamos, en tres láminas. <b>Segunda parte, con la marca de la Dra. Luz Maciel:</b> su identidad visual, de qué va a hablar, ganchos, tres guiones de muestra y el calendario de diciembre a junio, con el momento de la web.</p>
-  <p>Debajo de cada lámina hay un espacio para comentar que se guarda solo. Lo resaltado en amarillo es un dato que falta completar con ella. El presupuesto con los tres paquetes va aparte.</p>
+  <p>Debajo de cada lámina hay un espacio para comentar que se guarda solo. Lo resaltado en amarillo es un dato que falta completar con ella.</p>
 </section>
 
 <main class="deck" id="deck">
@@ -514,7 +522,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 <!-- A1 Portada -->
 <section class="frame" id="a01" data-id="a01" data-titulo="Portada" data-marca="av">
   <div class="slide av azul av-portada"><div class="haz"></div><div class="pad">
-    <div class="cruce"><span class="av-logo"><span>ala</span><b>vista</b></span><span class="x">×</span><span class="firma">Dra. Luz Maciel</span></div>
+    <div class="cruce"><span class="av-logo"><span>ala</span><b>vista</b></span><span class="para">para la <span class="firma">Dra. Luz Maciel</span></span></div>
     <h1 class="t-xl">De buena odontóloga a <em>la que todos recomiendan.</em></h1>
     <p class="txt" style="max-width:48ch">Propuesta de marca personal y contenidos · diciembre 2026 a junio 2027</p>
   </div><span class="num"></span></div>
@@ -522,14 +530,14 @@ svg.ic{display:inline-block;vertical-align:middle}
 
 <!-- A2 Quiénes somos -->
 <section class="frame" id="a02" data-id="a02" data-titulo="Quiénes somos" data-marca="av">
-  <div class="slide av"><div class="pad" style="align-content:center">
+  <div class="slide av"><div class="haz haz--papel"></div><span class="av-logo av-marca"><span>ala</span><b>vista</b></span><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
       <div class="col" style="gap:1.2cqw"><p class="ceja">Quiénes somos</p><h2 class="t-l">Lo bueno <em>merece ser visto.</em></h2></div>
       <p class="txt">alavista es una agencia de Asunción que hace contenido, pauta, webs y automatizaciones. Trabajamos con marcas que ya hacen las cosas bien y necesitan que más gente se entere.</p>
     </div>
     <div class="servicios-av">
       <div class="srv srv--azul"><span class="seg">01 · Estrategia</span><p class="t-s">Qué decir y a quién</p><p class="chico">Posicionamiento, temas, ganchos y calendario. Antes de grabar sabemos para qué sirve cada pieza.</p></div>
-      <div class="srv"><span class="seg">02 · Producción</span><p class="t-s">Guiones, grabación y edición</p><p class="chico">Grabamos en tandas para que no le robe tiempo al consultorio.</p></div>
+      <div class="srv"><span class="seg">02 · Producción</span><p class="t-s">Guiones, grabación y edición</p><p class="chico">Guiones claros para grabar en pocos minutos, sin que le robe tiempo al consultorio.</p></div>
       <div class="srv"><span class="seg">03 · Identidad</span><p class="t-s">Una marca que se reconoce</p><p class="chico">Colores, tipografías y plantillas para que cada post se vea de la misma persona.</p></div>
       <div class="srv"><span class="seg">04 · Crecimiento</span><p class="t-s">Web, pauta y WhatsApp</p><p class="chico">Que la atención termine en un turno agendado, no en un "me gusta".</p></div>
     </div>
@@ -538,7 +546,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 
 <!-- A3 Cómo trabajamos -->
 <section class="frame" id="a03" data-id="a03" data-titulo="Cómo trabajamos" data-marca="av">
-  <div class="slide av"><div class="pad" style="align-content:center">
+  <div class="slide av"><div class="haz haz--papel"></div><span class="av-logo av-marca"><span>ala</span><b>vista</b></span><div class="pad" style="align-content:center">
     <div class="col" style="gap:1.2cqw">
       <p class="ceja">Cómo trabajamos</p>
       <h2 class="t-l">Primero la idea ganadora. <em>Después la cámara.</em></h2>
@@ -550,8 +558,8 @@ svg.ic{display:inline-block;vertical-align:middle}
       <div class="bloque"><span class="seg">Paso 4</span><p class="t-s">Medir y repetir</p><p class="chico">Pega 1 o 2 de cada 10. Lo que pega nos dice de qué seguir hablando.</p></div>
     </div>
     <ul class="reglas">
-      <li><b>Que lo entienda cualquiera:</b> si no lo entiende un chico y no le interesa a media familia en un cumpleaños, no se graba.</li>
-      <li><b>Sector, no nicho:</b> el gancho habla de la sonrisa, la plata o el día a día. El tratamiento aparece al final.</li>
+      <li><b>Que lo entienda cualquiera:</b> cada video se entiende en el primer segundo, aunque quien lo mire no sepa nada de odontología.</li>
+      <li><b>Para todos, no solo pacientes:</b> el video arranca con algo que le pasa a cualquiera, como el tereré o una foto donde no sonreís. El tratamiento aparece recién al final.</li>
       <li><b>Un solo tema:</b> siempre salud y estética de la boca, para que el algoritmo sepa a quién mostrarla.</li>
     </ul>
   </div><span class="num"></span></div>
@@ -559,7 +567,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 
 <!-- Transición -->
 <section class="frame" id="a04" data-id="a04" data-titulo="Ahora, Luz" data-marca="av">
-  <div class="slide transicion"><div class="pad">
+  <div class="slide transicion"><div class="haz haz--izq"></div><div class="pad">
     <div class="izq"><span class="av-logo av-logo--blanco" style="font-size:max(18px,2cqw);color:#fff"><span>ala</span><b>vista</b></span><p class="t-l">Hasta acá, nosotros.</p><p class="chico">Quiénes somos y cómo trabajamos.</p></div>
     <div class="der"><span class="logo-lz logo-lz--claro" style="font-size:max(20px,2.4cqw)"><span class="nombre">Dra. Luz Maciel</span></span><p class="t-lz">Desde acá, tu marca.</p><p class="chico">Identidad, contenidos y el plan para volverte referente.</p></div>
   </div><span class="num" style="color:#F3DCE0"></span></div>
