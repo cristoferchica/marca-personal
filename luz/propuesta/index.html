@@ -418,7 +418,7 @@ svg.ic{display:inline-block;vertical-align:middle}
 /* Ritmo sin días */
 .semana{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1cqw;margin-top:2.4cqw}
 .semana .dia{min-height:11cqw}
-.semana .dia b{font:600 max(26px,3cqw)/1 var(--f-l-tit);letter-spacing:-.03em;color:var(--laguna);text-transform:none}
+.semana .dia b{font:600 max(22px,2.5cqw)/1 var(--f-l-tit);letter-spacing:-.03em;color:var(--laguna);text-transform:none}
 /* Palabra clave */
 .flujo{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8cqw;margin-top:2cqw;counter-reset:f}
 .paso{background:var(--blanco);border:1px solid var(--linea-l);border-radius:1cqw;padding:1.2cqw;display:grid;gap:.6cqw;align-content:start;position:relative}
@@ -464,6 +464,10 @@ svg.ic{display:inline-block;vertical-align:middle}
 .plan li b{color:var(--tinta-l);font-weight:600}
 .plan--top li b{color:#fff}
 .plan__etq{position:absolute;top:-.9em;right:1.4cqw;background:var(--champagne);color:#fff;font:600 var(--fs-k)/1 var(--f-l-txt);letter-spacing:.1em;text-transform:uppercase;padding:.55em .9em;border-radius:999px}
+.plan--foco{margin-top:1.2cqw;grid-template-columns:auto minmax(0,1fr);gap:2.4cqw;align-items:center;background:var(--tinta-l);border-color:var(--tinta-l);padding:1.3cqw 1.8cqw}
+.plan--foco .plan__n{color:var(--champ-claro)}.plan--foco .plan__t,.plan--foco .plan__p{color:#fff}.plan--foco .plan__p small{color:#F3DCE0}
+.plan--foco > div{display:flex;align-items:baseline;gap:1.2cqw;flex-wrap:wrap}
+.plan--foco .chico{color:#F3DCE0}.plan--foco .chico b{color:#fff;font-weight:600}
 .planes-nota{display:flex;flex-wrap:wrap;gap:.6cqw 2.4cqw;margin-top:1.6cqw}
 .planes-nota p{font:400 var(--fs-k)/1.45 var(--f-l-txt);color:var(--gris-l)}
 .planes-nota b{color:var(--tinta-l);font-weight:600}
@@ -543,7 +547,7 @@ svg.ic{display:inline-block;vertical-align:middle}
       <div class="bloque"><span class="seg">Paso 1</span><p class="t-s">Escuchar</p><p class="chico">Qué te preguntan tus pacientes, qué les da miedo, qué tratamiento querés que te pidan más.</p></div>
       <div class="bloque"><span class="seg">Paso 2</span><p class="t-s">Sacar 30 ideas y elegir</p><p class="chico">Nos quedamos solo con las que más chances tienen de llegar a gente que todavía no te conoce.</p></div>
       <div class="bloque"><span class="seg">Paso 3</span><p class="t-s">Grabar en tandas</p><p class="chico">Con el celular y un trípode, en una tanda por semana. Cada guion dice qué decir y cómo encuadrar.</p></div>
-      <div class="bloque"><span class="seg">Paso 4</span><p class="t-s">Medir y repetir</p><p class="chico">Pega 1 o 2 de cada 10. Lo que pega se rehace en otros formatos.</p></div>
+      <div class="bloque"><span class="seg">Paso 4</span><p class="t-s">Medir y repetir</p><p class="chico">Pega 1 o 2 de cada 10. Lo que pega nos dice de qué seguir hablando.</p></div>
     </div>
     <ul class="reglas">
       <li><b>Que lo entienda cualquiera:</b> si no lo entiende un chico y no le interesa a media familia en un cumpleaños, no se graba.</li>
@@ -820,19 +824,19 @@ svg.ic{display:inline-block;vertical-align:middle}
 <section class="frame" id="b10" data-id="b10" data-titulo="Cuánto publicamos" data-marca="lz">
   <div class="slide lz"><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
-      <div class="col" style="gap:1.2cqw"><p class="ceja">Cuánto publicamos</p><h2 class="t-l">Una cantidad fija por semana. <em>El día y la hora, no importan.</em></h2></div>
+      <div class="col" style="gap:1.2cqw"><p class="ceja">Cuánto publicamos</p><h2 class="t-l">Una cantidad fija por mes. <em>El día y la hora, no importan.</em></h2></div>
       <p class="txt">Instagram le muestra cada publicación primero a un grupo chico de gente que no te sigue. Si se frena a mirarla, la sigue mostrando, sea martes a la mañana o domingo a la noche. Por eso publicamos cuando la pieza está lista, sin atarte a un calendario fijo.</p>
     </div>
     <div class="semana">
-      <div class="dia" style="--c:#9A5466"><b>2 reels</b><p>Por semana</p><small>Mitos, hábitos o tu especialidad. Son los que traen gente nueva.</small></div>
-      <div class="dia" style="--c:#B8955A"><b>1 carrusel</b><p>Por semana</p><small>Una guía que la gente guarda y le manda a alguien por mensaje.</small></div>
-      <div class="dia" style="--c:#4A2A33"><b>Historias</b><p>Varias veces por semana</p><small>Encuestas, preguntas y el día a día del consultorio, para quien ya te sigue.</small></div>
-      <div class="dia" style="--c:#EBC9C6"><b>Lo que pega</b><p>Se repite</p><small>Si un video funciona, se vuelve a contar en otro formato y se sigue con el mismo tema.</small></div>
+      <div class="dia" style="--c:#9A5466"><b>4 a 6 reels</b><p>Por mes, según el plan</p><small>Mitos, hábitos o tu especialidad. Son los que traen gente nueva.</small></div>
+      <div class="dia" style="--c:#B8955A"><b>3 a 5 carruseles</b><p>Por mes, según el plan</p><small>Guías que la gente guarda y le manda a alguien por mensaje.</small></div>
+      <div class="dia" style="--c:#4A2A33"><b>Historias</b><p>Cuando puedas</p><small>Encuestas, preguntas y el día a día del consultorio, para quien ya te sigue.</small></div>
+      <div class="dia" style="--c:#EBC9C6"><b>SONRISA</b><p>En cada pieza</p><small>El mismo pedido al final, para que la gente sepa qué comentar.</small></div>
     </div>
     <div class="resumen">
-      <div><b>12</b><p class="chico">piezas al mes como base</p></div>
-      <div><b>2 h</b><p class="chico">por semana para grabarte, con el celular y un trípode</p></div>
-      <div><b>SONRISA</b><p class="chico">una sola palabra clave, que se responde sola</p></div>
+      <div><b>7 a 11</b><p class="chico">piezas al mes, según el plan</p></div>
+      <div><b>1 a 2 h</b><p class="chico">por semana para grabarte, con el celular y un trípode</p></div>
+      <div><b>1</b><p class="chico">palabra clave para empezar: SONRISA</p></div>
     </div>
   </div><span class="num"></span></div>
 </section>
@@ -894,8 +898,8 @@ svg.ic{display:inline-block;vertical-align:middle}
     <div class="meses">
       <div class="mes mes--ahora"><p class="mes__n">Diciembre</p><p class="mes__t">Puesta a punto</p><ul><li>Bio, foto y destacados</li><li>Plantillas con la marca</li><li>Primera tanda grabada por vos</li><li>30 ideas filtradas</li></ul><p class="meta">Meta: perfil listo y 4 piezas grabadas</p></div>
       <div class="mes"><p class="mes__n">Enero</p><p class="mes__t">Dar la cara</p><ul><li>Quién es Luz y por qué rehabilitación</li><li>Mitos más comunes</li><li>Blanqueamiento antes de las vacaciones</li></ul><p class="meta">Meta: reels al 40% de tus seguidores</p></div>
-      <div class="mes"><p class="mes__n">Febrero</p><p class="mes__t">Hábitos y vuelta a clases</p><ul><li>Control de los chicos antes de clases</li><li>10 ideas en 2 formatos</li><li>Se diseña la web</li></ul><p class="meta">Meta: <span class="ph">[N]</span> autochequeos completos</p></div>
-      <div class="mes mes--web"><span class="etq-web"><span class="destello"></span>Web</span><p class="mes__n">Marzo</p><p class="mes__t">Especialista</p><ul><li>Lanzamiento de la web</li><li>Casos de rehabilitación con permiso</li><li>Lo que pegó, en 3 formatos</li></ul><p class="meta">Meta: <span class="ph">[N]</span> turnos desde redes</p></div>
+      <div class="mes"><p class="mes__n">Febrero</p><p class="mes__t">Hábitos y vuelta a clases</p><ul><li>Control de los chicos antes de clases</li><li>Ideas nuevas según lo que pegó</li><li>Se diseña la web</li></ul><p class="meta">Meta: <span class="ph">[N]</span> autochequeos completos</p></div>
+      <div class="mes mes--web"><span class="etq-web"><span class="destello"></span>Web</span><p class="mes__n">Marzo</p><p class="mes__t">Especialista</p><ul><li>Lanzamiento de la web</li><li>Casos de rehabilitación con permiso</li><li>Más de los temas que pegaron</li></ul><p class="meta">Meta: <span class="ph">[N]</span> turnos desde redes</p></div>
       <div class="mes"><p class="mes__n">Abril</p><p class="mes__t">Confianza</p><ul><li>Testimonios de pacientes</li><li>Preguntas frecuentes</li><li>Perfil de Google con reseñas</li></ul><p class="meta">Meta: <span class="ph">[N]</span> reseñas en Google</p></div>
       <div class="mes"><p class="mes__n">Mayo</p><p class="mes__t">Comunidad</p><ul><li>Día de la Madre: la sonrisa de mamá</li><li>Colaboraciones con otros profesionales</li><li>Historias en vivo</li></ul><p class="meta">Meta: <span class="ph">[N]</span> seguidores nuevos</p></div>
       <div class="mes"><p class="mes__n">Junio</p><p class="mes__t">Referente</p><ul><li>El autochequeo, también en la web</li><li>Pauta chica hacia la web</li><li>Charla o vivo con otra cuenta</li></ul><p class="meta">Meta: agenda con <span class="ph">[N]</span> turnos al mes</p></div>
@@ -934,45 +938,46 @@ svg.ic{display:inline-block;vertical-align:middle}
 <section class="frame" id="b13" data-id="b13" data-titulo="Planes" data-marca="lz">
   <div class="slide lz"><div class="pad" style="align-content:center">
     <div class="g2" style="align-items:end;gap:3cqw">
-      <div class="col" style="gap:1.2cqw"><p class="ceja">Planes</p><h2 class="t-l">Tres formas de arrancar. <em>Vos elegís cuánto hacemos.</em></h2></div>
-      <p class="txt">En todos, nosotros pensamos las ideas, escribimos los guiones y diseñamos; vos grabás con el celular cuando te queda cómodo. Cambia cuánto publicamos y cuánto hacemos por vos.</p>
+      <div class="col" style="gap:1.2cqw"><p class="ceja">Planes</p><h2 class="t-l">Cuatro formas de arrancar. <em>Vos elegís cuánto hacemos.</em></h2></div>
+      <p class="txt">En los tres primeros, nosotros pensamos las ideas, escribimos los guiones y diseñamos, y vos grabás con el celular cuando te queda cómodo. Cambia cuánto publicamos y cuánto hacemos por vos.</p>
     </div>
     <div class="planes">
       <div class="plan">
-        <p class="plan__n">Plan 1</p><p class="plan__t">Guion</p>
+        <p class="plan__n">Plan 1</p><p class="plan__t">Chispa</p>
         <p class="plan__p">475.000 Gs<small>al mes</small></p>
         <ul>
-          <li><b>12 piezas al mes:</b> 8 guiones de reels y 4 carruseles</li>
+          <li><b>4 guiones de reels</b> y <b>3 carruseles</b> al mes</li>
           <li>Calendario del mes, con cada tema y su gancho</li>
           <li>Carruseles diseñados con tu marca</li>
-          <li>Plantillas para editar tus reels en el celular</li>
-          <li>Perfil, destacados y SONRISA con el autochequeo</li>
+          <li>Perfil y destacados renovados</li>
+          <li>Palabra clave SONRISA con el autochequeo como regalo</li>
         </ul>
       </div>
       <div class="plan plan--top">
         <span class="plan__etq">Recomendado</span>
-        <p class="plan__n">Plan 2</p><p class="plan__t">Constancia</p>
+        <p class="plan__n">Plan 2</p><p class="plan__t">Brillo</p>
         <p class="plan__p">875.000 Gs<small>al mes</small></p>
         <ul>
-          <li>Todo lo del plan Guion</li>
-          <li><b>12 piezas al mes:</b> 8 reels y 4 carruseles</li>
-          <li><b>Editamos tus 8 reels:</b> grabás, nos mandás los videos y te los devolvemos listos para publicar</li>
-          <li>Portadas, textos en pantalla y caption de cada reel</li>
-          <li>Publicación programada</li>
-          <li>Lo que pega, rehecho en otro formato</li>
+          <li>Todo lo del plan Chispa</li>
+          <li><b>Editamos tus 4 reels:</b> grabás, nos mandás los videos y te los devolvemos listos para publicar</li>
+          <li>Portada, textos en pantalla y caption de cada reel</li>
         </ul>
       </div>
       <div class="plan">
-        <p class="plan__n">Plan 3</p><p class="plan__t">Referente</p>
-        <p class="plan__p">1.275.000 Gs<small>al mes</small></p>
+        <p class="plan__n">Plan 3</p><p class="plan__t">Destello</p>
+        <p class="plan__p">1.320.000 Gs<small>al mes</small></p>
         <ul>
-          <li><b>18 piezas al mes:</b> 12 reels editados y 6 carruseles</li>
-          <li>Todo lo del plan Constancia</li>
-          <li>Guion de historias para cada semana</li>
-          <li>Un regalo nuevo cada 3 meses para otra palabra clave</li>
+          <li><b>6 reels</b> con guion y edición, y <b>5 carruseles</b> al mes</li>
+          <li>Todo lo del plan Brillo</li>
+          <li>Guion de historias para 3 días de cada semana</li>
+          <li>Un regalo nuevo cada mes, con su propia palabra clave</li>
           <li>Reunión mensual con los números</li>
         </ul>
       </div>
+    </div>
+    <div class="plan plan--foco">
+      <div><p class="plan__n">Plan 4</p><p class="plan__t">Foco</p><p class="plan__p">1.975.000 Gs<small>al mes</small></p></div>
+      <p class="chico"><b>Todo lo del plan Destello, y vamos al consultorio a grabar tus 6 reels</b> con micrófono profesional e iluminación. Vos solo ponés la cara: del guion al video publicado, lo hacemos nosotros.</p>
     </div>
     <div class="planes-nota">
       <p><b>Mínimo 3 meses:</b> es lo que tarda en verse qué temas funcionan.</p>
